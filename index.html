@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Burokracia pas shërbimeve publike</title>
-<meta name="claude:search" content="Raport për ministrat mbi procedurat administrative pas shërbimeve publike të e-Albania: zyrat që trajtojnë dosjen, kush vendos, afatet ligjore, dokumentet që qytetari mbledh nga institucione të tjera, paraqitjet fizike, tarifat dhe ankimi. Dy skeda: shërbimet me procedurën e secilit dhe rekomandimet e palosshme sipas institucionit. Si një plan thjeshtimi administrativ.">
+<meta name="claude:search" content="Raport për ministrat mbi procedurat administrative pas shërbimeve publike të e-Albania: zyrat që trajtojnë dosjen, kush vendos, afatet ligjore, dokumentet që qytetari mbledh nga institucione të tjera, paraqitjet fizike, tarifat dhe ankimi. Tri skeda: shërbimet me procedurën e secilit, dokumentet që aplikantët mbledhin nga shteti sipas institucionit lëshues, dhe rekomandimet e palosshme sipas institucionit. Si një plan thjeshtimi administrativ.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -164,14 +164,10 @@ details.more>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex
 <div class="figs" id="figs"></div>
 </div></header>
 
-<nav class="tabs" aria-label="Pjesët e raportit"><div class="wrap"><a href="#sherbimet" id="t-sh">Shërbimet dhe procedurat</a><a href="#rekomandimet" id="t-rek">Rekomandimet</a></div></nav>
+<nav class="tabs" aria-label="Pjesët e raportit"><div class="wrap"><a href="#sherbimet" id="t-sh">Shërbimet dhe procedurat</a><a href="#dokumentet" id="t-dok">Dokumentet nga shteti</a><a href="#rekomandimet" id="t-rek">Rekomandimet</a></div></nav>
 <div id="v-sh">
 
-<section class="band sep"><div class="wrap">
-<h2>Dokumentet që aplikanti duhet t’i mbledhë vetë nga shteti</h2>
-<p class="sub">Sipas Kodit të Procedurave Administrative (neni 77/3), këto dokumente duhet t’i marrë vetë institucioni që shqyrton kërkesën. Renditur sipas institucionit që i lëshon dhe numrit të shërbimeve që i kërkojnë. Me vijë të kuqe: dokumente që e-Albania i lëshon tashmë me vulë elektronike.</p>
-<div class="iss" id="iss"></div>
-</div></section>
+
 
 <section class="band sep"><div class="wrap">
 <h2>Pengesat sipas ministrisë</h2>
@@ -211,6 +207,13 @@ details.more>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex
 <div class="pg" id="pg"></div>
 </div>
 </div>
+</div></section>
+</div>
+<div id="v-dok" hidden>
+<section class="band"><div class="wrap">
+<h2>Dokumentet që aplikanti duhet t’i mbledhë vetë nga shteti</h2>
+<p class="sub">Sipas Kodit të Procedurave Administrative (neni 77/3), këto dokumente duhet t’i marrë vetë institucioni që shqyrton kërkesën. Renditur sipas institucionit që i lëshon dhe numrit të shërbimeve që i kërkojnë. Me vijë të kuqe: dokumente që e-Albania i lëshon tashmë me vulë elektronike.</p>
+<div class="iss" id="iss"></div>
 </div></section>
 </div>
 <div id="v-rek" hidden>
@@ -386,14 +389,14 @@ function figures(){
  const M={},cm={};C.forEach(r=>cm[r.m]=(cm[r.m]||0)+1);C.forEach(r=>{(M[cm[r.m]>=5?r.m:'Të tjera']??=[]).push(r)});
  const ms=Object.keys(M).sort((a,b)=>(a==='Të tjera')-(b==='Të tjera')||M[b].length-M[a].length);
  $('#mx').innerHTML=`<thead><tr><th></th>${MXF.map(f=>`<th>${esc(MXH[f])}</th>`).join('')}</tr></thead><tbody>${ms.map(m=>`<tr><th scope="row">${esc(m)} <span class="tot">${M[m].length}</span></th>${MXF.map(f=>{const c=M[m].filter(r=>r.f.includes(f)).length,p=c/M[m].length;return c?`<td tabindex="0" data-m="${esc(m)}" data-f="${f}" style="background:color-mix(in srgb,var(--red) ${Math.round(8+p*70)}%,var(--bg));color:${p>.45?'#fff':'inherit'}" title="${esc(FL[f])}: ${c} nga ${M[m].length}">${c}</td>`:'<td class="z">·</td>'}).join('')}</tr>`).join('')}</tbody>`;
- const top=O.issuers.slice(0,12),mx=top[0]?.n||1;
+ const top=O.issuers,mx=top[0]?.n||1;
  $('#iss').innerHTML=top.map(i=>`<div class="ir"><div><div class="nm">${esc(i.to)}</div><div class="org">${i.n} shërbime</div><div class="bar" style="width:${Math.max(3,100*i.n/mx)}%"></div></div><div class="chips">${i.docs.map(([d,c,e])=>`<span class="chip${e?' ok':''}" title="${e?'E lëshon tashmë e-Albania':''}">${esc(d)}<i>${c}</i></span>`).join('')}</div></div>`).join('');
 }
 function go(){page=0;render()}
 function jump(){document.getElementById('regjistri').scrollIntoView()}
 function openSvc(n){const r=BY[n];if(!r)return;showTab('sherbimet');$('#fl').reset();setTimeout(()=>{instOpts();if(r.k==='child')$('#fk').checked=true;open.add(r.n);rows=sortRows(filt());const i=rows.indexOf(r);page=Math.max(0,Math.floor(i/PER));render();history.replaceState(null,'','#s'+r.n);document.getElementById('s'+r.n)?.scrollIntoView()},0)}
-function showTab(t){const r=t==='rekomandimet';$('#v-sh').hidden=r;$('#v-rek').hidden=!r;$('#t-sh').toggleAttribute('aria-current',!r);$('#t-rek').toggleAttribute('aria-current',r);if(!r)$('#t-sh').setAttribute('aria-current','page');else $('#t-rek').setAttribute('aria-current','page')}
-function hashOpen(){const h=location.hash;if(h==='#rekomandimet'){showTab('rekomandimet');return}showTab('sherbimet');const m=h.match(/^#s(\d+)$/);if(m&&BY[m[1]])openSvc(m[1])}
+function showTab(t){const V={sherbimet:'sh',dokumentet:'dok',rekomandimet:'rek'};const k=V[t]||'sh';for(const v of Object.values(V)){$('#v-'+v).hidden=v!==k;const a=$('#t-'+v);if(v===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
+function hashOpen(){const h=location.hash;if(h==='#rekomandimet'||h==='#dokumentet'){showTab(h.slice(1));return}showTab('sherbimet');const m=h.match(/^#s(\d+)$/);if(m&&BY[m[1]])openSvc(m[1])}
 function bind(){
  $('#fl').addEventListener('input',e=>{if(e.target.id==='fm')instOpts();go()});
  $('#fl').addEventListener('submit',e=>e.preventDefault());
@@ -417,7 +420,7 @@ function bind(){
 }
 if(innerWidth<=900)$('#fdet').removeAttribute('open');
 async function getJSON(u,label){const res=await fetch(u);if(!res.ok)throw new Error(u+' '+res.status);const rd=res.body?.getReader();if(!rd)return res.json();let got=0;const parts=[];for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('#load').textContent=`Po ngarkohen ${label}… ${(got/1048576).toFixed(1)} MB`}return JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()))}
-function start(){D.forEach(r=>BY[r.n]=r);$('#load').remove();$('#t-rek').innerHTML=`Rekomandimet <b>${fmt(O.orders.reduce((s,o)=>s+o.types.reduce((a,t)=>a+t.items.length,0),0))}</b>`;setup();figures();prio();orderCards();bind();render();hashOpen()}
+function start(){D.forEach(r=>BY[r.n]=r);$('#load').remove();$('#t-dok').innerHTML=`Dokumentet nga shteti <b>${fmt(D.filter(counted).reduce((s,r)=>s+sdocs(r).length,0))}</b>`;$('#t-rek').innerHTML=`Rekomandimet <b>${fmt(O.orders.reduce((s,o)=>s+o.types.reduce((a,t)=>a+t.items.length,0),0))}</b>`;setup();figures();prio();orderCards();bind();render();hashOpen()}
 async function load(){
  if(window.__D){D=window.__D;O=window.__O;start();return}
  O=await getJSON('orders.json','rekomandimet');D=await getJSON('services.json','shërbimet');start();
