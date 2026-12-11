@@ -124,6 +124,13 @@ details.svc li{margin:3px 0}
 .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;grid-column:1/-1}
 .tag{font-size:13px;border:1px solid color-mix(in srgb,var(--red) 55%,var(--bg));color:var(--red);border-radius:4px;padding:1px 7px;white-space:nowrap}
 .tag.n{border-color:var(--line);color:var(--mut)}
+.dlg{width:min(1180px,94vw);max-height:90vh;padding:0;border:0;border-radius:10px;background:var(--bg);color:var(--ink);box-shadow:0 20px 60px rgba(0,0,0,.35);overflow:hidden}
+.dlg[open]{display:flex;flex-direction:column}
+.dlg::backdrop{background:rgba(10,10,10,.55)}
+.dlg-h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 16px;align-items:start;padding:18px 22px 12px;border-bottom:3px solid var(--red)}
+.dlg-h .tags{grid-column:1/-1;margin-top:2px}
+#dlg-b{overflow-y:auto;padding:16px 22px 8px}
+@media(max-width:700px){.dlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}.dlg-h{padding:14px 16px 10px}#dlg-b{padding:12px 16px}}
 .det{padding:4px 4px 26px;display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:28px}
 .det h3:first-child{margin-top:4px}
 .det p{margin:0 0 6px}
@@ -174,7 +181,7 @@ details.more>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex
 
 <section class="band" id="regjistri"><div class="wrap">
 <h2>Procedura e çdo shërbimi</h2>
-<p class="sub">Hapni një shërbim për hapat në zyrë, kush vendos, afatet, barrën mbi aplikantin, bazën ligjore dhe rekomandimet. Hapat në portal, metadatat dhe tekstet burimore janë te “Më shumë”.</p>
+<p class="sub">Klikoni një shërbim për ta hapur në dritare: hapat në zyrë, kush vendos, afatet, barrën mbi aplikantin, bazën ligjore dhe rekomandimet. Hapat në portal, metadatat dhe tekstet burimore janë te “Më shumë”.</p>
 <div class="rg">
 <details class="fd" id="fdet" open><summary class="btn">Filtrat</summary>
 <form class="fl" id="fl" autocomplete="off">
@@ -201,6 +208,7 @@ details.more>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex
 <div class="bar2"><span><b id="cnt">0</b> <span id="cntl">shërbime</span></span>
 <span style="display:flex;gap:10px;flex-wrap:wrap;align-items:center"><label style="display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600">Renditja<select id="so" style="width:auto"></select></label><button class="btn" id="cp" type="button">Kopjoni si CSV</button></span></div>
 <div class="list" id="list"></div>
+<dialog id="dlg" class="dlg" aria-labelledby="dlg-t"><div class="dlg-h"><div id="dlg-t"></div><button class="btn" type="button" id="dlg-x">Mbyll</button></div><div id="dlg-b"></div></dialog>
 <div class="pg" id="pg"></div>
 </div>
 </div>
@@ -322,7 +330,7 @@ function sortRows(a){const s=$('#so').value,c=(x,y)=>x.t.localeCompare(y.t,'sq')
  const num={x:r=>BB(r)?.kompleksiteti||0,d:r=>ldays(r)??-1,s:r=>sdocs(r).length,i:r=>ninst(r),o:r=>(BB(r)?.urdhrat||[]).length}[s];
  return a.sort(s==='n'?(x,y)=>x.i.localeCompare(y.i,'sq')||c(x,y):num?(x,y)=>num(y)-num(x)||c(x,y):c)}
 function rowHead(r){const b=BB(r),d=ldays(r),sd=sdocs(r).length,ni=ninst(r),par=r.ih?BY[r.ih]:null;
- return `<button class="rh" type="button" aria-expanded="${open.has(r.n)}" data-n="${esc(r.n)}"><div><div class="nm2">${esc(r.t)}<small>${r.c?'kodi '+esc(r.c):'opsion i '+esc(r.p)}</small></div><div class="org">${esc(r.i)}${r.m&&r.m!==r.i?' / '+esc(r.m):''}${par?' · brenda: '+esc(par.t):''}</div></div>
+ return `<button class="rh" type="button" aria-haspopup="dialog" data-n="${esc(r.n)}"><div><div class="nm2">${esc(r.t)}<small>${r.c?'kodi '+esc(r.c):'opsion i '+esc(r.p)}</small></div><div class="org">${esc(r.i)}${r.m&&r.m!==r.i?' / '+esc(r.m):''}${par?' · brenda: '+esc(par.t):''}</div></div>
  <div class="st">${b?`<span>${dots(b.kompleksiteti||1)}</span><span>${d!=null?(d===0?'Menjëherë':d+' ditë sipas ligjit'):'Pa afat ligjor'}</span><span>${ni} institucione</span><span>${sd} dok. nga shteti</span>`:'<span>Pa analizë</span>'}</div>
  <div class="tags">${r.f.map(f=>`<span class="tag">${esc(FL[f])}</span>`).join('')}${(b?.urdhrat||[]).length?`<span class="tag n">${b.urdhrat.length} rekomandime</span>`:''}${r.kids?`<span class="tag n">${r.kids.length} opsione brenda</span>`:''}</div></button>`}
 function srcHtml(n){const s=SRC?.[n]?.s||{};
@@ -362,7 +370,7 @@ function render(){
  rows=sortRows(filt());const n=rows.length,pages=Math.max(1,Math.ceil(n/PER));if(page>=pages)page=pages-1;
  $('#cnt').textContent=fmt(n);$('#cntl').textContent=n===1?'shërbim':'shërbime';
  const sl=rows.slice(page*PER,page*PER+PER);
- $('#list').innerHTML=sl.length?sl.map(r=>`<div class="row" id="s${esc(r.n)}">${rowHead(r)}${open.has(r.n)?detail(r):''}</div>`).join(''):'<p class="empty">Asnjë shërbim nuk përputhet me filtrat.</p>';
+ $('#list').innerHTML=sl.length?sl.map(r=>`<div class="row" id="s${esc(r.n)}">${rowHead(r)}</div>`).join(''):'<p class="empty">Asnjë shërbim nuk përputhet me filtrat.</p>';
  $('#pg').innerHTML=pages>1?`<button class="btn" type="button" data-p="${page-1}" ${page?'':'disabled'}>Faqja e mëparshme</button><span>Faqja ${page+1} nga ${pages}</span><button class="btn" type="button" data-p="${page+1}" ${page<pages-1?'':'disabled'}>Faqja tjetër</button>`:'';
 }
 function orderCards(){
@@ -390,7 +398,8 @@ function figures(){
 }
 function go(){page=0;render()}
 function jump(){document.getElementById('regjistri').scrollIntoView()}
-function openSvc(n){const r=BY[n];if(!r)return;showTab('sherbimet');$('#fl').reset();setTimeout(()=>{instOpts();if(r.k==='child')$('#fk').checked=true;open.add(r.n);rows=sortRows(filt());const i=rows.indexOf(r);page=Math.max(0,Math.floor(i/PER));render();history.replaceState(null,'','#s'+r.n);document.getElementById('s'+r.n)?.scrollIntoView()},0)}
+function openDlg(r){const d=$('#dlg');$('#dlg-t').innerHTML=`<div class="nm2">${esc(r.t)}<small>${r.c?'kodi '+esc(r.c):'opsion i '+esc(r.p)}</small></div><div class="org">${esc(r.i)}${r.m&&r.m!==r.i?' / '+esc(r.m):''}</div><div class="tags">${r.f.map(f=>`<span class="tag">${esc(FL[f])}</span>`).join('')}</div>`;$('#dlg-b').innerHTML=detail(r);$('#dlg-b').scrollTop=0;if(!d.open){try{d.showModal()}catch{d.setAttribute('open','')}}history.replaceState(null,'','#s'+r.n)}
+function openSvc(n){const r=BY[n];if(!r)return;showTab('sherbimet');openDlg(r)}
 function showTab(t){const V={sherbimet:'sh',pengesat:'pen',dokumentet:'dok',rekomandimet:'rek'};const k=V[t]||'sh';for(const v of Object.values(V)){$('#v-'+v).hidden=v!==k;const a=$('#t-'+v);if(v===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
 function hashOpen(){const h=location.hash;if(['#rekomandimet','#dokumentet','#pengesat'].includes(h)){showTab(h.slice(1));return}showTab('sherbimet');const m=h.match(/^#s(\d+)$/);if(m&&BY[m[1]])openSvc(m[1])}
 function bind(){
@@ -404,7 +413,11 @@ function bind(){
  $('#ords').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b){history.pushState(null,'','#s'+b.dataset.go);openSvc(b.dataset.go)}});
  $('#pt').addEventListener('click',e=>{const b=e.target.closest('[data-to]');if(!b)return;const d=document.getElementById('o-'+slug(b.dataset.to));if(d){d.open=true;const t=b.dataset.t;if(t){const x=[...d.querySelectorAll('details.ot')].find(o=>o.dataset.t===t);if(x)x.open=true}d.scrollIntoView()}});
  $('#list').addEventListener('toggle',e=>{if(e.target.matches?.('details.more')&&e.target.open&&!SRC)loadSrc()},true);
- $('#list').addEventListener('click',e=>{const b=e.target.closest('.rh');if(!b)return;const n=b.dataset.n;if(open.has(n))open.delete(n);else{open.add(n);history.replaceState(null,'','#s'+n)}render()});
+ $('#list').addEventListener('click',e=>{const b=e.target.closest('.rh');if(b)openDlg(BY[b.dataset.n])});
+ $('#dlg-b').addEventListener('toggle',e=>{if(e.target.matches?.('details.more')&&e.target.open&&!SRC)loadSrc()},true);
+ $('#dlg-x').addEventListener('click',()=>$('#dlg').close());
+ $('#dlg').addEventListener('click',e=>{if(e.target===$('#dlg'))$('#dlg').close()});
+ $('#dlg').addEventListener('close',()=>{if(/^#s\d+$/.test(location.hash))history.replaceState(null,'','#sherbimet')});
  $('#pg').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b||b.disabled)return;page=+b.dataset.p;render();$('#list').scrollIntoView()});
  const cell=e=>{const t=e.target.closest('td[data-f]');if(!t)return;history.pushState(null,'','#sherbimet');showTab('sherbimet');$('#fl').reset();setTimeout(()=>{if(t.dataset.m!=='Të tjera')$('#fm').value=t.dataset.m;instOpts();$('#fg').value=t.dataset.f;go();jump()},0)};
  $('#mx').addEventListener('click',cell);$('#mx').addEventListener('keydown',e=>{if(e.key==='Enter')cell(e)});
