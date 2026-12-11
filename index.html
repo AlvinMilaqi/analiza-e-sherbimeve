@@ -242,7 +242,7 @@ details.svc ul{margin:0 0 10px;padding-left:18px;font-size:15px}
 <h2>Shërbimet</h2>
 <p class="how"><svg class="i"><use href="#ic-hand"/></svg>Klikoni një kartë për ta parë.</p>
 
-<div class="bar2"><span class="cnt"><b id="cnt">0</b> <span id="cntl">shërbime</span></span><button class="btn" id="cp" type="button">Kopjoni listën</button></div>
+<div class="bar2"><span class="cnt"><b id="cnt">0</b> <span id="cntl">shërbime</span></span></div>
 <div class="pg pgt" id="pg-top"></div>
 <div class="cards" id="list"></div>
 <div class="pg" id="pg"></div>
@@ -471,10 +471,6 @@ function bind(){
  const cell=e=>{const t=e.target.closest('td[data-f]');if(!t)return;toServices(()=>{if(t.dataset.m!=='Të tjera')$('#fm').value=t.dataset.m;instOpts();$('#fg').value=t.dataset.f})};
  $('#mx').addEventListener('click',cell);$('#mx').addEventListener('keydown',e=>{if(e.key==='Enter')cell(e)});
  $('#iss').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)toServices(()=>{$('#q').value=b.dataset.q})});
- $('#cp').addEventListener('click',async()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
-  const H=['Kodi','Shërbimi','Institucioni','Ministria','Vështirësia','Afati ligjor (ditë)','Institucione','Dok. nga shteti','Kush vendos','Problemet','Rekomandimet','Lidhja'];
-  const L=rows.map(r=>{const b=BB(r);return [r.c||r.p,r.t,r.i,r.m,LV[b?.kompleksiteti]||'',ldays(r)??'',ninst(r),sdocs(r).length,VL[b?.vendimmarresi?.lloji]||'',r.f.map(f=>FL[f]).join('; '),(b?.urdhrat||[]).map(o=>(o.to||o.kujt)+': '+o.cfare).join(' | '),r.u].map(q).join(',')});
-  try{await navigator.clipboard.writeText([H.map(q).join(','),...L].join('\n'));$('#cp').textContent='U kopjua'}catch{$('#cp').textContent='Kopjimi nuk u lejua'}setTimeout(()=>$('#cp').textContent='Kopjoni listën',2200)});
  for(const k of ['a','i','o'])$('#sw-'+k).addEventListener('click',()=>setState(k));
  addEventListener('hashchange',hashOpen);
 }
