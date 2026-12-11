@@ -420,7 +420,7 @@ async function getJSON(u,label){const res=await fetch(u);if(!res.ok)throw new Er
 function start(){D.forEach(r=>BY[r.n]=r);$('#load').remove();$('#t-rek').innerHTML=`Rekomandimet <b>${fmt(O.orders.reduce((s,o)=>s+o.types.reduce((a,t)=>a+t.items.length,0),0))}</b>`;setup();figures();prio();orderCards();bind();render();hashOpen()}
 async function load(){
  if(window.__D){D=window.__D;O=window.__O;start();return}
- O=await getJSON('orders.json','urdhrat');D=await getJSON('services.json','shërbimet');start();
+ O=await getJSON('orders.json','rekomandimet');D=await getJSON('services.json','shërbimet');start();
 }
 load().catch(e=>{$('#load').textContent='Të dhënat nuk u ngarkuan: '+e.message});
 }
