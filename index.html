@@ -87,7 +87,7 @@ details.mf[open]>summary::before{content:"−"}
 .tag{font-size:13px;font-weight:600;background:var(--pale);color:var(--red);border-radius:999px;padding:3px 10px;white-space:nowrap}
 .tag.n{background:var(--soft);color:var(--mut)}
 .go{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;font-weight:800;color:var(--red)}
-.pg{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:22px;flex-wrap:wrap;font-weight:600}.pg.pgt{margin:0 0 16px}.pg .btn{min-width:56px;font-size:20px;padding:6px 14px}.pg .btn:disabled{opacity:.35;cursor:default}.pg:empty{display:none}.pg label{display:flex;gap:8px;align-items:center}.pg select{width:auto;min-width:84px;font-weight:700;border:2px solid var(--ink)}
+.pg{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:22px;flex-wrap:wrap;font-weight:600}.pg.pgt{margin:0 0 16px}.btn.x{min-width:48px;font-size:20px;padding:6px 12px}.pg .btn{min-width:56px;font-size:20px;padding:6px 14px}.pg .btn:disabled{opacity:.35;cursor:default}.pg:empty{display:none}.pg label{display:flex;gap:8px;align-items:center}.pg select{width:auto;min-width:84px;font-weight:700;border:2px solid var(--ink)}
 .empty{padding:40px 0;color:var(--mut);font-size:18px}
 .dlg{width:min(1100px,94vw);max-height:92vh;padding:0;border:0;border-radius:14px;background:var(--bg);color:var(--ink);box-shadow:0 24px 70px rgba(0,0,0,.4);overflow:hidden}
 .dlg[open]{display:flex;flex-direction:column}
@@ -207,7 +207,6 @@ details.svc ul{margin:0 0 10px;padding-left:18px;font-size:15px}
 <symbol id="ic-alert" viewBox="0 0 24 24"><path d="M12 3 2 20h20z"/><path d="M12 10v4M12 17h.01"/></symbol>
 </svg>
 <header class="band top"><div class="wrap">
-<p class="k">Analiza e shërbimeve publike</p>
 <h1 id="h1">Analiza e shërbimeve</h1>
 <div id="load">Po ngarkohen të dhënat…</div>
 <div class="figs" id="figs"></div>
@@ -241,7 +240,6 @@ details.svc ul{margin:0 0 10px;padding-left:18px;font-size:15px}
 </div></details>
 </form><p class="fnote" id="fnote"></p></div></section>
 <div id="v-sh"><section class="band"><div class="wrap">
-<h2>Shërbimet</h2>
 
 <div class="bar2"><span class="cnt"><b id="cnt">0</b> <span id="cntl">shërbime</span></span></div>
 <div class="pg pgt" id="pg-top"></div>
@@ -250,28 +248,23 @@ details.svc ul{margin:0 0 10px;padding-left:18px;font-size:15px}
 </div></section></div>
 
 <div id="v-pen" hidden><section class="band"><div class="wrap">
-<h2>Pengesat sipas ministrisë</h2>
-<p class="how"><svg class="i"><use href="#ic-hand"/></svg>Klikoni një numër për të parë ato shërbime.</p>
 <p class="legend">pak <i></i> shumë <span class="tip" title="Ngjyra tregon pjesën e shërbimeve të ministrisë që kanë këtë pengesë. Numri është sa shërbime.">i</span></p>
 <p class="swipe">Rrëshqitni anash për të gjitha kolonat →</p><div class="scroll"><table class="mx" id="mx"></table></div>
 </div></section></div>
 
 <div id="v-dok" hidden><section class="band"><div class="wrap">
-<h2>Dokumentet që punonjësi i administratës mbledh për aplikantin nga shteti</h2>
-<p class="how"><svg class="i"><use href="#ic-hand"/></svg>Klikoni një dokument për shërbimet që e kërkojnë.<span class="tip" title="Sipas Kodit të Procedurave Administrative (neni 77/3), këto dokumente duhet t’i marrë vetë institucioni që shqyrton kërkesën. Me vijë të kuqe: dokumente që e-Albania i lëshon tashmë me vulë elektronike.">i</span></p>
+<h2>Dokumentet që punonjësi i administratës mbledh për aplikantin nga shteti <span class="tip" title="Sipas Kodit të Procedurave Administrative (neni 77/3), këto dokumente duhet t’i marrë vetë institucioni që shqyrton kërkesën. Me vijë të kuqe: dokumente që e-Albania i lëshon tashmë me vulë elektronike.">i</span></h2>
 <div class="iss" id="iss"></div>
 </div></section></div>
 
 <div id="v-rek" hidden><section class="band"><div class="wrap">
-<h2>Rekomandimet</h2>
-<p class="how"><svg class="i"><use href="#ic-hand"/></svg>Fillimi: 10 rekomandimet që thjeshtojnë më shumë shërbime. Klikoni për detajet.</p>
 <ol class="top10" id="pt"></ol>
 <h2 style="font-size:22px">Sipas institucionit</h2>
 <div class="bar2"><label class="search osearch"><svg class="i"><use href="#ic-search"/></svg><input type="search" id="oq" placeholder="Kërkoni institucionin" aria-label="Kërkoni institucionin"></label><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="oexp">Hapni të gjitha</button><button class="btn" type="button" id="ocol">Mbyllni të gjitha</button></span></div>
 <div class="ords" id="ords"></div>
 </div></section></div>
 
-<dialog id="dlg" class="dlg" aria-labelledby="dlg-t"><div class="dlg-h"><div id="dlg-t"></div><button class="btn" type="button" id="dlg-x">✕ Mbyll</button></div><div id="dlg-b"></div></dialog>
+<dialog id="dlg" class="dlg" aria-labelledby="dlg-t"><div class="dlg-h"><div id="dlg-t"></div><button class="btn x" type="button" id="dlg-x" aria-label="Mbyll" title="Mbyll">✕</button></div><div id="dlg-b"></div></dialog>
 
 <script>
 {
@@ -424,7 +417,7 @@ function agg(sel){
 }
 function update(){rows=sortRows(filt());O=agg(rows);figures(rows);prio();orderCards();render();
  const on=$('#q').value.trim()||[...document.querySelectorAll('#fl select')].some(s=>s.value&&s.id!=='so')||$('#fk').checked;
- $('#fnote').textContent=on?`Filtri aktiv: ${fmt(rows.length)} ${rows.length===1?'shërbim':'shërbime'}. Numrat lart dhe të gjitha skedat tregojnë vetëm këto.`:''}
+ $('#fnote').textContent=on?`Filtri aktiv: ${fmt(rows.length)} ${rows.length===1?'shërbim':'shërbime'}`:''}
 function orderCards(){
  const q=norm($('#oq').value).trim(),M={};D.forEach(r=>{M[r.i]=r.m});
  const L=O.orders.filter(o=>!q||norm(o.to+' '+(M[o.to]||'')).includes(q));
