@@ -37,7 +37,7 @@ h1{font-weight:800;font-size:clamp(28px,4vw,46px);line-height:1.08;letter-spacin
 .tabs a small{font-weight:700;font-size:14px;opacity:.85}
 .tabs .wrap.st8{display:flex;align-items:center;gap:8px;padding:0 0 10px;flex-wrap:wrap;font-weight:700;font-size:15px}
 .sw{min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font:inherit;font-size:15px;font-weight:700;color:var(--ink)}
-.sw[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.sw[aria-checked=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .sw b{font-weight:600;opacity:.8;margin-left:4px}
 h2{font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.01em;margin:0 0 4px}
 .how{display:flex;gap:8px;align-items:center;color:var(--mut);margin:0 0 18px;font-size:16px}
@@ -216,7 +216,7 @@ details.svc ul{margin:0 0 10px;padding-left:18px;font-size:15px}
 <a href="#pengesat" id="t-pen"><svg class="i"><use href="#ic-grid"/></svg>Ministritë</a>
 <a href="#dokumentet" id="t-dok"><svg class="i"><use href="#ic-doc"/></svg>Dokumentet</a>
 <a href="#rekomandimet" id="t-rek"><svg class="i"><use href="#ic-check"/></svg>Rekomandimet</a>
-</div><div class="wrap st8" role="group" aria-label="Cilat shërbime"><span>Shfaq:</span><button type="button" class="sw" id="sw-a" aria-pressed="true" title="Në e-Albania dhe në funksion">Aktive <b id="na"></b></button><button type="button" class="sw" id="sw-i" aria-pressed="false" title="Në e-Albania, por jashtë funksionit, të hequra nga portali ose të çaktivizuara">Joaktive <b id="ni"></b></button><button type="button" class="sw" id="sw-o" aria-pressed="false" title="Shërbime offline: ende nuk aplikohen online. Shfaqen vetëm ato me bazë ligjore.">Offline <b id="no"></b></button><span class="tip" title="Aktive: shërbime në e-Albania që funksionojnë. Joaktive: në e-Albania, por jashtë funksionit, të hequra nga portali ose të çaktivizuara. Offline: shërbime që ende nuk aplikohen online; shfaqen vetëm ato me bazë ligjore. Mund të ndizni një ose më shumë; zgjedhja vlen për të gjitha skedat dhe numrat lart.">i</span></div></nav>
+</div><div class="wrap st8" role="radiogroup" aria-label="Cilat shërbime"><span>Shfaq:</span><button type="button" class="sw" id="sw-a" role="radio" aria-checked="true" title="Në e-Albania dhe në funksion">Aktive <b id="na"></b></button><button type="button" class="sw" id="sw-i" role="radio" aria-checked="false" title="Në e-Albania, por jashtë funksionit, të hequra nga portali ose të çaktivizuara">Joaktive <b id="ni"></b></button><button type="button" class="sw" id="sw-o" role="radio" aria-checked="false" title="Shërbime offline: ende nuk aplikohen online. Shfaqen vetëm ato me bazë ligjore.">Offline <b id="no"></b></button><span class="tip" title="Aktive: shërbime në e-Albania që funksionojnë. Joaktive: në e-Albania, por jashtë funksionit, të hequra nga portali ose të çaktivizuara. Offline: shërbime që ende nuk aplikohen online; shfaqen vetëm ato me bazë ligjore. Zgjedhja vlen për të gjitha skedat dhe numrat lart.">i</span></div></nav>
 
 <section class="band fb"><div class="wrap"><form id="fl" autocomplete="off">
 <label class="search"><svg class="i"><use href="#ic-search"/></svg><input type="search" id="q" placeholder="Po ngarkohen të dhënat…" aria-label="Kërkoni" disabled></label>
@@ -476,7 +476,7 @@ function bind(){
  for(const k of ['a','i','o'])$('#sw-'+k).addEventListener('click',()=>setState(k));
  addEventListener('hashchange',hashOpen);
 }
-function setState(k){if(SEL[k]&&Object.values(SEL).filter(Boolean).length===1)return;SEL[k]=!SEL[k];for(const x of ['a','i','o'])$('#sw-'+x).setAttribute('aria-pressed',String(SEL[x]));const q=$('#q').value;setup();$('#q').value=q;go()}
+function setState(k){if(SEL[k])return;for(const x of ['a','i','o']){SEL[x]=x===k;$('#sw-'+x).setAttribute('aria-checked',String(SEL[x]))}const q=$('#q').value;setup();$('#q').value=q;go()}
 async function getJSON(u,label){const res=await fetch(u);if(!res.ok)throw new Error(u+' '+res.status);const rd=res.body?.getReader();if(!rd)return res.json();let got=0;const parts=[];for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('#load').textContent=`Po ngarkohen ${label}… ${(got/1048576).toFixed(1)} MB`}return JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()))}
 function start(){D.forEach(r=>BY[r.n]=r);for(const k of ['a','i','o'])$('#n'+k).textContent=fmt(D.filter(r=>r.k!=='child'&&kind(r)===k).length);$('#load').remove();$('#q').disabled=false;$('#q').placeholder='Kërkoni shërbimin, institucionin ose dokumentin';setup();bind();update();hashOpen()}
 async function load(){
