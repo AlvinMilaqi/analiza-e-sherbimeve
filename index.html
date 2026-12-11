@@ -37,7 +37,7 @@ h1{font-weight:800;font-size:clamp(28px,4vw,46px);line-height:1.08;letter-spacin
 .tabs a small{font-weight:700;font-size:14px;opacity:.85}
 .tabs .wrap.st8{display:flex;align-items:center;gap:8px;padding:0 0 10px;flex-wrap:wrap;font-weight:700;font-size:15px}
 .sw{min-height:40px;padding:6px 14px;border-radius:999px;border:2px solid var(--line);background:var(--bg);cursor:pointer;font:inherit;font-size:15px;font-weight:700;color:var(--ink)}
-.sw[aria-checked=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.sw[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .sw b{font-weight:600;opacity:.8;margin-left:4px}
 h2{font-size:clamp(24px,2.6vw,30px);line-height:1.15;letter-spacing:-.01em;margin:0 0 4px}
 .how{display:flex;gap:8px;align-items:center;color:var(--mut);margin:0 0 18px;font-size:16px}
@@ -216,7 +216,7 @@ details.svc ul{margin:0 0 10px;padding-left:18px;font-size:15px}
 <a href="#pengesat" id="t-pen"><svg class="i"><use href="#ic-grid"/></svg>Ministritë</a>
 <a href="#dokumentet" id="t-dok"><svg class="i"><use href="#ic-doc"/></svg>Dokumentet</a>
 <a href="#rekomandimet" id="t-rek"><svg class="i"><use href="#ic-check"/></svg>Rekomandimet</a>
-</div><div class="wrap st8" role="radiogroup" aria-label="Cilat shërbime"><span>Shfaq:</span><button type="button" class="sw" id="sw-a" role="radio" aria-checked="true">Shërbimet aktive <b id="na"></b></button><button type="button" class="sw" id="sw-i" role="radio" aria-checked="false">Shërbimet joaktive <b id="ni"></b></button><span class="tip" title="Joaktive: shërbime jashtë funksionit ose të hequra nga portali. Zgjedhja vlen për të gjitha skedat dhe numrat lart.">i</span></div></nav>
+</div><div class="wrap st8" role="group" aria-label="Cilat shërbime"><span>Shfaq:</span><button type="button" class="sw" id="sw-a" aria-pressed="true" title="Në e-Albania dhe në funksion">Aktive <b id="na"></b></button><button type="button" class="sw" id="sw-i" aria-pressed="false" title="Në e-Albania, por jashtë funksionit, të hequra nga portali ose të çaktivizuara">Joaktive <b id="ni"></b></button><button type="button" class="sw" id="sw-o" aria-pressed="false" title="Nuk ofrohen në e-Albania: aplikohet me letër, në sportel ose me postë">Jashtë e-Albania <b id="no"></b></button><span class="tip" title="Aktive: shërbime në e-Albania që funksionojnë. Joaktive: në e-Albania, por jashtë funksionit, të hequra nga portali ose të çaktivizuara. Jashtë e-Albania: aplikohet vetëm me letër ose në sportel. Mund të ndizni një ose më shumë; zgjedhja vlen për të gjitha skedat dhe numrat lart.">i</span></div></nav>
 
 <section class="band fb"><div class="wrap"><form id="fl" autocomplete="off">
 <label class="search"><svg class="i"><use href="#ic-search"/></svg><input type="search" id="q" placeholder="Po ngarkohen të dhënat…" aria-label="Kërkoni" disabled></label>
@@ -307,11 +307,12 @@ const FORMA={ngarkim:'Ngarkim elektronik',origjinal:'Origjinal në letër',noter
 const SRCL={excel:'Përshkrimi zyrtar i shërbimit',portal:'Portali e-Albania, 11.12.2026',kb:'Baza e njohurive e Diellës'};
 const FIELD={pershkrimi:'Përshkrimi',dokumentacioni:'Dokumentacioni',hapat:'Hapat',koha:'Koha',vlefshmeria:'Vlefshmëria',kosto:'Kosto',dokumente_nga_aplikanti:'Dokumente nga aplikanti',dokumente_qe_i_merr_administrata:'Dokumente që i merr administrata',jashte_funksionit:'Jashtë funksionit',description:'Përshkrimi',dokumentacioni_i_nevojshem:'Dokumentacioni',hapat_e_procedures:'Hapat',koha_e_nevojshme:'Koha',kostot:'Kostot',periudha_e_vlefshmerise:'Vlefshmëria',kujdes:'Kujdes',scope_note:'Fusha',aktet_ligjore:'Aktet ligjore',fushat_e_formularit_api:'Fushat e formularit',baza_ligjore:'Baza ligjore'};
 const PER=30;
-let D=[],BY={},O={orders:[],issuers:[]},ACT='a',page=0,rows=[],SRC=null,srcP=null;
+let D=[],BY={},O={orders:[],issuers:[]},SEL={a:true,i:false,o:false},page=0,rows=[],SRC=null,srcP=null;
 const BB=r=>r.b||(r.ih&&BY[r.ih]?.b)||null;
 const PLL=r=>r.pl||(r.ih&&BY[r.ih]?.pl)||'';
 const counted=r=>r.k!=='child'||!!r.b;
-const inState=r=>ACT==='i'?!!r.ina:!r.ina;
+const kind=r=>r.off?'o':r.ina?'i':'a';
+const inState=r=>SEL[kind(r)];
 const cur=r=>counted(r)&&inState(r);
 const ldays=r=>BB(r)?.afati?.ligjor_dite??null;
 const sdocs=r=>(BB(r)?.barra?.nga_shteti||[]).filter(d=>!d.e_merr_administrata);
@@ -433,7 +434,8 @@ function figures(sel){
  const C=sel.filter(r=>r.b),cnt=f=>C.filter(r=>r.f.includes(f)).length;
  const st=cnt('doc_state'),docs=C.reduce((s,r)=>s+sdocs(r).length,0);
  const ords=O.orders.reduce((s,o)=>s+o.types.reduce((a,t)=>a+t.items.length,0),0);
- $('#h1').textContent=ACT==='i'?`Shërbimet joaktive: ${fmt(C.length)} shërbime jashtë funksionit ose të hequra nga portali`:`Në ${fmt(st)} shërbime punonjësi i administratës mbledh për aplikantin dokumente që shteti i ka tashmë`;
+ const only=Object.keys(SEL).filter(k=>SEL[k]);
+ $('#h1').textContent=only.join()==='i'?`Shërbimet joaktive: ${fmt(C.length)} shërbime jashtë funksionit ose të hequra nga portali`:only.join()==='o'?`Shërbimet jashtë e-Albania: ${fmt(C.length)} shërbime që kërkojnë letër ose sportel`:`Në ${fmt(st)} shërbime punonjësi i administratës mbledh për aplikantin dokumente që shteti i ka tashmë`;
  const F=[[fmt(docs),'dokumente që aplikantët mbledhin nga shteti'],[fmt(cnt('physical')),'shërbime ku duhet shkuar në zyrë'],[fmt(cnt('no_legal')),'shërbime pa afat në ligj'],[fmt(ords),'rekomandime për institucionet']];
  $('#figs').innerHTML=F.map(([b,s])=>`<div class="fig1"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
  const M={},cm={};C.forEach(r=>cm[r.m]=(cm[r.m]||0)+1);C.forEach(r=>{(M[cm[r.m]>=5?r.m:'Të tjera']??=[]).push(r)});
@@ -471,12 +473,12 @@ function bind(){
   const H=['Kodi','Shërbimi','Institucioni','Ministria','Vështirësia','Afati ligjor (ditë)','Institucione','Dok. nga shteti','Kush vendos','Problemet','Rekomandimet','Lidhja'];
   const L=rows.map(r=>{const b=BB(r);return [r.c||r.p,r.t,r.i,r.m,LV[b?.kompleksiteti]||'',ldays(r)??'',ninst(r),sdocs(r).length,VL[b?.vendimmarresi?.lloji]||'',r.f.map(f=>FL[f]).join('; '),(b?.urdhrat||[]).map(o=>(o.to||o.kujt)+': '+o.cfare).join(' | '),r.u].map(q).join(',')});
   try{await navigator.clipboard.writeText([H.map(q).join(','),...L].join('\n'));$('#cp').textContent='U kopjua'}catch{$('#cp').textContent='Kopjimi nuk u lejua'}setTimeout(()=>$('#cp').textContent='Kopjoni listën',2200)});
- $('#sw-a').addEventListener('click',()=>setState('a'));$('#sw-i').addEventListener('click',()=>setState('i'));
+ for(const k of ['a','i','o'])$('#sw-'+k).addEventListener('click',()=>setState(k));
  addEventListener('hashchange',hashOpen);
 }
-function setState(s){if(s===ACT)return;ACT=s;$('#sw-a').setAttribute('aria-checked',String(s==='a'));$('#sw-i').setAttribute('aria-checked',String(s==='i'));const q=$('#q').value;setup();$('#q').value=q;go()}
+function setState(k){if(SEL[k]&&Object.values(SEL).filter(Boolean).length===1)return;SEL[k]=!SEL[k];for(const x of ['a','i','o'])$('#sw-'+x).setAttribute('aria-pressed',String(SEL[x]));const q=$('#q').value;setup();$('#q').value=q;go()}
 async function getJSON(u,label){const res=await fetch(u);if(!res.ok)throw new Error(u+' '+res.status);const rd=res.body?.getReader();if(!rd)return res.json();let got=0;const parts=[];for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('#load').textContent=`Po ngarkohen ${label}… ${(got/1048576).toFixed(1)} MB`}return JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()))}
-function start(){D.forEach(r=>BY[r.n]=r);$('#na').textContent=fmt(D.filter(r=>r.k!=='child'&&!r.ina).length);$('#ni').textContent=fmt(D.filter(r=>r.k!=='child'&&r.ina).length);$('#load').remove();$('#q').disabled=false;$('#q').placeholder='Kërkoni shërbimin, institucionin ose dokumentin';setup();bind();update();hashOpen()}
+function start(){D.forEach(r=>BY[r.n]=r);for(const k of ['a','i','o'])$('#n'+k).textContent=fmt(D.filter(r=>r.k!=='child'&&kind(r)===k).length);$('#load').remove();$('#q').disabled=false;$('#q').placeholder='Kërkoni shërbimin, institucionin ose dokumentin';setup();bind();update();hashOpen()}
 async function load(){
  if(window.__D){D=window.__D;start();return}
  D=await getJSON('services.json','shërbimet');start();
