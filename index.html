@@ -25,7 +25,7 @@ svg.i{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-widt
 .top .k{font-weight:700;opacity:.85;margin:0 0 6px;font-size:16px}
 h1{font-weight:800;font-size:clamp(28px,4vw,46px);line-height:1.08;letter-spacing:-.02em;margin:0;max-width:26ch;text-wrap:balance}
 .figs{display:grid;grid-template-columns:repeat(auto-fit,minmax(11em,1fr));gap:14px;margin-top:24px}
-.fig1{background:rgba(255,255,255,.1);border-radius:10px;padding:12px 14px}
+.fig1{background:rgba(255,255,255,.1);border-radius:10px;padding:12px 14px;border:0;color:inherit;font:inherit;text-align:left;cursor:pointer;width:100%;position:relative;display:block;transition:background .15s}.fig1:hover{background:rgba(255,255,255,.2)}.fig1:focus-visible{outline:3px solid #fff;outline-offset:2px}.fig1 em{position:absolute;top:12px;right:14px;font-style:normal;font-weight:800;font-size:20px;opacity:.7}.fig1:hover em{opacity:1}.fig1.on{background:#fff;color:var(--band)}.fig1.on em{opacity:1}
 .fig1 b{display:block;font-size:clamp(28px,3.4vw,40px);font-weight:800;line-height:1.1;white-space:nowrap}
 .fig1 span{font-size:15px;display:block;line-height:1.35;margin-top:4px}
 #load{font-size:16px;margin-top:14px}
@@ -432,8 +432,9 @@ function figures(sel){
  const ords=O.orders.reduce((s,o)=>s+o.types.reduce((a,t)=>a+t.items.length,0),0);
  const only=Object.keys(SEL).filter(k=>SEL[k]);
  $('#h1').textContent=only.join()==='i'?`Shërbimet joaktive: ${fmt(C.length)} shërbime jashtë funksionit ose të hequra nga portali`:only.join()==='o'?`Shërbimet offline: ${fmt(C.length)} shërbime me bazë ligjore që ende nuk aplikohen online`:`Në ${fmt(st)} shërbime punonjësi i administratës mbledh për aplikantin dokumente që shteti i ka tashmë`;
- const F=[[fmt(docs),'dokumente që punonjësi i administratës mbledh për aplikantin'],[fmt(cnt('physical')),'shërbime ku duhet shkuar në zyrë'],[fmt(cnt('no_legal')),'shërbime pa afat në ligj'],[fmt(ords),'rekomandime për institucionet']];
- $('#figs').innerHTML=F.map(([b,s])=>`<div class="fig1"><b>${esc(b)}</b><span>${esc(s)}</span></div>`).join('');
+ const g=$('#fg').value;let cg=cnt;if(g){$('#fg').value='';const A=filt().filter(r=>r.b);$('#fg').value=g;cg=f=>A.filter(r=>r.f.includes(f)).length}
+ const F=[[fmt(docs),'dokumente që punonjësi i administratës mbledh për aplikantin','dokumentet'],[fmt(cg('physical')),'shërbime ku duhet shkuar në zyrë','f:physical'],[fmt(cg('no_legal')),'shërbime pa afat në ligj','f:no_legal'],[fmt(ords),'rekomandime për institucionet','rekomandimet']];
+ const g0=g;$('#figs').innerHTML=F.map(([b,s,go])=>`<button type="button" class="fig1${go==='f:'+g0?' on':''}" data-go="${go}"${go.startsWith('f:')?` aria-pressed="${go==='f:'+g0}"`:''}><em aria-hidden="true">${go==='f:'+g0?'✕':'→'}</em><b>${esc(b)}</b><span>${esc(s)}</span></button>`).join('');
  const M={},cm={};C.forEach(r=>cm[r.m]=(cm[r.m]||0)+1);C.forEach(r=>{(M[cm[r.m]>=5?r.m:'Të tjera']??=[]).push(r)});
  const ms=Object.keys(M).sort((a,b)=>(a==='Të tjera')-(b==='Të tjera')||M[b].length-M[a].length);
  $('#mx').innerHTML=`<thead><tr><th></th>${MXF.map(f=>`<th title="${esc(FLT[f])}">${esc(FL[f])}</th>`).join('')}</tr></thead><tbody>${ms.map(m=>`<tr><th scope="row">${esc(m)} <span class="tot">${M[m].length}</span></th>${MXF.map(f=>{const c=M[m].filter(r=>r.f.includes(f)).length,p=c/M[m].length;return c?`<td tabindex="0" data-m="${esc(m)}" data-f="${f}" style="background:color-mix(in srgb,var(--red) ${Math.round(8+p*72)}%,var(--bg));color:${p>.45?'#fff':'inherit'}" title="${esc(FL[f])}: ${c} nga ${M[m].length} shërbime">${c}</td>`:'<td class="z">·</td>'}).join('')}</tr>`).join('')}</tbody>`;
@@ -467,6 +468,9 @@ function bind(){
  $('#iss').addEventListener('click',e=>{const b=e.target.closest('[data-q]');if(b)toServices(()=>{$('#q').value=b.dataset.q})});
  for(const k of ['a','i','o'])$('#sw-'+k).addEventListener('click',()=>setState(k));
  addEventListener('hashchange',hashOpen);
+ $('#figs').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(!b)return;const g=b.dataset.go;
+  if(g.startsWith('f:')){history.pushState(null,'','#sherbimet');showTab('sherbimet');$('#fg').value=$('#fg').value===g.slice(2)?'':g.slice(2);go()}else{history.pushState(null,'','#'+g);showTab(g)}
+  document.querySelector('nav.tabs').scrollIntoView({behavior:'smooth',block:'start'})});
 }
 function setState(k){if(SEL[k])return;for(const x of ['a','i','o']){SEL[x]=x===k;$('#sw-'+x).setAttribute('aria-checked',String(SEL[x]))}const q=$('#q').value;setup();$('#q').value=q;go()}
 async function getJSON(u,label){const res=await fetch(u);if(!res.ok)throw new Error(u+' '+res.status);const rd=res.body?.getReader();if(!rd)return res.json();let got=0;const parts=[];for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('#load').textContent=`Po ngarkohen ${label}… ${(got/1048576).toFixed(1)} MB`}return JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()))}
