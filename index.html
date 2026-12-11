@@ -215,7 +215,7 @@ details.svc ul{margin:0 0 10px;padding-left:18px;font-size:15px}
 <h2>Shërbimet</h2>
 <p class="how"><svg class="i"><use href="#ic-hand"/></svg>Kërkoni një shërbim dhe klikoni kartën për ta parë.</p>
 <form id="fl" autocomplete="off">
-<label class="search"><svg class="i"><use href="#ic-search"/></svg><input type="search" id="q" placeholder="Kërkoni shërbimin, institucionin ose dokumentin" aria-label="Kërkoni"></label>
+<label class="search"><svg class="i"><use href="#ic-search"/></svg><input type="search" id="q" placeholder="Po ngarkohen të dhënat…" aria-label="Kërkoni" disabled></label>
 <div class="qf">
 <label>Ministria<select id="fm"></select></label>
 <label>Problemi<select id="fg"></select></label>
@@ -324,12 +324,14 @@ function setup(){
  opts($('#so'),[['x','Më të vështirat'],['s','Më shumë dokumente nga shteti'],['d','Afati më i gjatë'],['i','Më shumë institucione'],['t','Emri (A–Zh)']]);
 }
 function instOpts(){const m=$('#fm').value,v=$('#fi').value;opts($('#fi'),sorted(uniq(r=>!m||r.m===m?r.i:'')),'Të gjitha');if([...$('#fi').options].some(o=>o.value===v))$('#fi').value=v}
-function hay(r){if(!r._h){const b=BB(r);r._h=norm([r.t,r.c,r.p,r.i,r.m,...(b?.barra?.nga_shteti||[]).map(d=>d.dokumenti+' '+d.leshuesi),...(b?.institucionet||[]).map(i=>i.emri),...(r.kids||[]).map(n=>BY[n]?.t)].join(' '))}return r._h}
+function hay(r){if(!r._h){const b=BB(r);r._h=' '+norm([r.t,r.c,r.p,r.i,r.m,...(b?.barra?.nga_shteti||[]).map(d=>d.dokumenti+' '+d.leshuesi),...(b?.institucionet||[]).map(i=>i.emri),...(r.kids||[]).map(n=>BY[n]?.t)].join(' ')).replace(/[^a-z0-9]+/g,' ')}return r._h}
+const STOP=new Set('per te e i ne si dhe me nga ka do qe se nje une si dua kam si kush cfare ku a apo jam eshte me te mund mire'.split(' '));
+function qstems(){return norm($('#q').value).replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(t=>t.length>=3&&!STOP.has(t)).map(t=>t.length>5?t.slice(0,t.length-2):t)}
 function filt(){
- const q=norm($('#q').value).trim().split(/\s+/).filter(Boolean),v=id=>$(id).value,kids=$('#fk').checked;
+ const q=qstems(),v=id=>$(id).value,kids=$('#fk').checked,need=Math.max(1,Math.ceil(q.length*0.6));
  return D.filter(r=>{
   if(!kids&&r.k==='child')return false;
-  if(q.length&&!q.every(t=>hay(r).includes(t)))return false;
+  if(q.length){const hs=hay(r),tt=r._t??=' '+norm(r.t+' '+(r.kbt||'')).replace(/[^a-z0-9]+/g,' ');let m=0,s=0;for(const t of q){const k=t.length<=4?' '+t:t;if(tt.includes(k)){m++;s+=3}else if(hs.includes(k)){m++;s+=1}}if(m<need)return false;r._s=s+(tt.includes(norm($('#q').value).trim())?5:0)}
   if(v('#fm')&&r.m!==v('#fm'))return false;
   if(v('#fi')&&r.i!==v('#fi'))return false;
   if(v('#fg')&&!r.f.includes(v('#fg')))return false;
@@ -343,7 +345,7 @@ function filt(){
   if(v('#fp')){const l=PLL(r);if(v('#fp')==='falas'?l!=='falas':l==='falas'||!l)return false}
   return true});
 }
-function sortRows(a){const s=$('#so').value,c=(x,y)=>x.t.localeCompare(y.t,'sq');
+function sortRows(a){const s=$('#so').value,c=(x,y)=>x.t.localeCompare(y.t,'sq');if(qstems().length)return a.sort((x,y)=>(y._s||0)-(x._s||0)||c(x,y));
  const num={x:r=>(BB(r)?.kompleksiteti||0)*100+r.f.length,d:r=>ldays(r)??-1,s:r=>sdocs(r).length,i:r=>ninst(r)}[s];
  return a.sort(num?(x,y)=>num(y)-num(x)||c(x,y):c)}
 function card(r){const b=BB(r),d=ldays(r),sd=sdocs(r).length,ni=ninst(r);
@@ -445,7 +447,7 @@ function bind(){
  addEventListener('hashchange',hashOpen);
 }
 async function getJSON(u,label){const res=await fetch(u);if(!res.ok)throw new Error(u+' '+res.status);const rd=res.body?.getReader();if(!rd)return res.json();let got=0;const parts=[];for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('#load').textContent=`Po ngarkohen ${label}… ${(got/1048576).toFixed(1)} MB`}return JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()))}
-function start(){D.forEach(r=>BY[r.n]=r);$('#load').remove();setup();figures();prio();orderCards();bind();render();hashOpen()}
+function start(){D.forEach(r=>BY[r.n]=r);$('#load').remove();$('#q').disabled=false;$('#q').placeholder='Kërkoni shërbimin, institucionin ose dokumentin';setup();figures();prio();orderCards();bind();render();hashOpen()}
 async function load(){
  if(window.__D){D=window.__D;O=window.__O;start();return}
  O=await getJSON('orders.json','rekomandimet');D=await getJSON('services.json','shërbimet');start();
