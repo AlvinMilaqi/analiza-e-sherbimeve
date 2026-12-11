@@ -62,7 +62,7 @@ details.mf[open]>summary::before{content:"−"}
 .cnt{font-size:18px}
 .cnt b{font-size:22px}
 .cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,30em),1fr));gap:14px}
-.card{display:grid;grid-template-rows:auto auto 1fr auto;gap:8px;text-align:left;border:1.5px solid var(--line);border-radius:12px;padding:16px;background:var(--bg);cursor:pointer;color:inherit;font:inherit;transition:border-color .15s,box-shadow .15s}
+.card{display:grid;grid-template-rows:auto auto 1fr;gap:8px;text-align:left;border:1.5px solid var(--line);border-radius:12px;padding:16px;background:var(--bg);cursor:pointer;color:inherit;font:inherit;transition:border-color .15s,box-shadow .15s}
 .card:hover{border-color:var(--red);box-shadow:0 6px 18px rgba(0,0,0,.08)}
 .card .t{font-weight:800;font-size:18px;line-height:1.3}
 .card .o{color:var(--mut);font-size:14px}
@@ -350,8 +350,7 @@ function card(r){const b=BB(r),d=ldays(r),sd=sdocs(r).length,ni=ninst(r);
  const tg=r.f.slice(0,3).map(f=>`<span class="tag" title="${esc(FLT[f])}">${esc(FL[f])}</span>`).join('')+(r.f.length>3?`<span class="tag n">+${r.f.length-3}</span>`:'');
  return `<button class="card" type="button" data-n="${esc(r.n)}" aria-haspopup="dialog"><div><div class="t">${esc(r.t)}</div><div class="o">${esc(r.i)}</div></div>
  ${b?lvl(b.kompleksiteti||1):'<span class="o">Pa analizë</span>'}
- <div>${b?`<div class="facts"><span title="Afati sipas ligjit">${ic('clock')}${esc(dtxt(d))}</span><span title="Institucione që trajtojnë dosjen">${ic('bank')}${ni} ${ni===1?'institucion':'institucione'}</span><span title="Dokumente që aplikanti mbledh nga shteti">${ic('doc')}${sd} ${sd===1?'dokument':'dokumente'}</span></div>`:''}${tg?`<div class="tags" style="margin-top:8px">${tg}</div>`:''}</div>
- <div class="go"><span>Shikoni procedurën</span><span>→</span></div></button>`}
+ <div>${b?`<div class="facts"><span title="Afati sipas ligjit">${ic('clock')}${esc(dtxt(d))}</span><span title="Institucione që trajtojnë dosjen">${ic('bank')}${ni} ${ni===1?'institucion':'institucione'}</span><span title="Dokumente që aplikanti mbledh nga shteti">${ic('doc')}${sd} ${sd===1?'dokument':'dokumente'}</span></div>`:''}${tg?`<div class="tags" style="margin-top:8px">${tg}</div>`:''}</div></button>`}
 function srcHtml(n){const s=SRC?.[n]?.s||{};
  const t=['excel','portal','kb'].map(k=>{const o=s[k]||{},ks=Object.keys(o);return ks.length?`<h4>${esc(SRCL[k])}</h4>`+ks.map(f=>`<pre><b>${esc(FIELD[f]||f)}:</b> ${esc(o[f])}</pre>`).join(''):''}).join('');
  return t||'<p class="base">Nuk ka tekst burimi.</p>'}
