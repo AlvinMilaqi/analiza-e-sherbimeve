@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Analiza e shërbimeve</title>
-<meta name="claude:search" content="Raport për ministrat mbi procedurat administrative pas shërbimeve publike të e-Albania: zyrat që trajtojnë dosjen, kush vendos, afatet ligjore, dokumentet që qytetari mbledh nga institucione të tjera, paraqitjet fizike, tarifat dhe ankimi. Tri skeda: shërbimet me procedurën e secilit, dokumentet që aplikantët mbledhin nga shteti sipas institucionit lëshues, dhe rekomandimet e palosshme sipas institucionit. Si një plan thjeshtimi administrativ.">
+<meta name="claude:search" content="Raport për ministrat mbi procedurat administrative pas shërbimeve publike të e-Albania: zyrat që trajtojnë dosjen, kush vendos, afatet ligjore, dokumentet që qytetari mbledh nga institucione të tjera, paraqitjet fizike, tarifat dhe ankimi. Katër skeda: shërbimet me procedurën e secilit, pengesat sipas ministrisë, dokumentet që aplikantët mbledhin nga shteti sipas institucionit lëshues, dhe rekomandimet e palosshme sipas institucionit. Si një plan thjeshtimi administrativ.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
@@ -53,6 +53,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,summary:focus-visi
 .tabs a[aria-current=page]{color:var(--ink);border-bottom-color:var(--red)}
 .tabs a:hover{color:var(--ink)}
 .tabs a b{margin-left:6px;color:var(--red)}
+@media(max-width:700px){.tabs .l,.tabs a b{display:none}.tabs a{padding:0 10px}}
 details.oc>summary,details.ot>summary{list-style:none;cursor:pointer}
 details.oc>summary::-webkit-details-marker,details.ot>summary::-webkit-details-marker{display:none}
 details.oc>summary{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 16px;align-items:start}
@@ -164,18 +165,14 @@ details.more>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex
 <div class="figs" id="figs"></div>
 </div></header>
 
-<nav class="tabs" aria-label="Pjesët e raportit"><div class="wrap"><a href="#sherbimet" id="t-sh">Shërbimet dhe procedurat</a><a href="#dokumentet" id="t-dok">Dokumentet nga shteti</a><a href="#rekomandimet" id="t-rek">Rekomandimet</a></div></nav>
+<nav class="tabs" aria-label="Pjesët e raportit"><div class="wrap"><a href="#sherbimet" id="t-sh">Shërbimet<span class="l"> dhe procedurat</span></a><a href="#pengesat" id="t-pen">Pengesat<span class="l"> sipas ministrisë</span></a><a href="#dokumentet" id="t-dok">Dokumentet<span class="l"> nga shteti</span></a><a href="#rekomandimet" id="t-rek">Rekomandimet</a></div></nav>
 <div id="v-sh">
 
 
 
-<section class="band sep"><div class="wrap">
-<h2>Pengesat sipas ministrisë</h2>
-<p class="sub">Numri i shërbimeve me secilën pengesë; ngjyra tregon pjesën brenda ministrisë. Klikoni një qelizë për shërbimet.</p>
-<div class="scroll"><table class="mx" id="mx"></table></div>
-</div></section>
 
-<section class="band sep" id="regjistri"><div class="wrap">
+
+<section class="band" id="regjistri"><div class="wrap">
 <h2>Procedura e çdo shërbimi</h2>
 <p class="sub">Hapni një shërbim për hapat në zyrë, kush vendos, afatet, barrën mbi aplikantin, bazën ligjore dhe rekomandimet. Hapat në portal, metadatat dhe tekstet burimore janë te “Më shumë”.</p>
 <div class="rg">
@@ -207,6 +204,13 @@ details.more>summary{cursor:pointer;font-weight:600;min-height:44px;display:flex
 <div class="pg" id="pg"></div>
 </div>
 </div>
+</div></section>
+</div>
+<div id="v-pen" hidden>
+<section class="band"><div class="wrap">
+<h2>Pengesat sipas ministrisë</h2>
+<p class="sub">Numri i shërbimeve me secilën pengesë; ngjyra tregon pjesën brenda ministrisë. Klikoni një qelizë për shërbimet.</p>
+<div class="scroll"><table class="mx" id="mx"></table></div>
 </div></section>
 </div>
 <div id="v-dok" hidden>
@@ -395,8 +399,8 @@ function figures(){
 function go(){page=0;render()}
 function jump(){document.getElementById('regjistri').scrollIntoView()}
 function openSvc(n){const r=BY[n];if(!r)return;showTab('sherbimet');$('#fl').reset();setTimeout(()=>{instOpts();if(r.k==='child')$('#fk').checked=true;open.add(r.n);rows=sortRows(filt());const i=rows.indexOf(r);page=Math.max(0,Math.floor(i/PER));render();history.replaceState(null,'','#s'+r.n);document.getElementById('s'+r.n)?.scrollIntoView()},0)}
-function showTab(t){const V={sherbimet:'sh',dokumentet:'dok',rekomandimet:'rek'};const k=V[t]||'sh';for(const v of Object.values(V)){$('#v-'+v).hidden=v!==k;const a=$('#t-'+v);if(v===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
-function hashOpen(){const h=location.hash;if(h==='#rekomandimet'||h==='#dokumentet'){showTab(h.slice(1));return}showTab('sherbimet');const m=h.match(/^#s(\d+)$/);if(m&&BY[m[1]])openSvc(m[1])}
+function showTab(t){const V={sherbimet:'sh',pengesat:'pen',dokumentet:'dok',rekomandimet:'rek'};const k=V[t]||'sh';for(const v of Object.values(V)){$('#v-'+v).hidden=v!==k;const a=$('#t-'+v);if(v===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
+function hashOpen(){const h=location.hash;if(['#rekomandimet','#dokumentet','#pengesat'].includes(h)){showTab(h.slice(1));return}showTab('sherbimet');const m=h.match(/^#s(\d+)$/);if(m&&BY[m[1]])openSvc(m[1])}
 function bind(){
  $('#fl').addEventListener('input',e=>{if(e.target.id==='fm')instOpts();go()});
  $('#fl').addEventListener('submit',e=>e.preventDefault());
@@ -410,7 +414,7 @@ function bind(){
  $('#list').addEventListener('toggle',e=>{if(e.target.matches?.('details.more')&&e.target.open&&!SRC)loadSrc()},true);
  $('#list').addEventListener('click',e=>{const b=e.target.closest('.rh');if(!b)return;const n=b.dataset.n;if(open.has(n))open.delete(n);else{open.add(n);history.replaceState(null,'','#s'+n)}render()});
  $('#pg').addEventListener('click',e=>{const b=e.target.closest('[data-p]');if(!b||b.disabled)return;page=+b.dataset.p;render();$('#list').scrollIntoView()});
- const cell=e=>{const t=e.target.closest('td[data-f]');if(!t)return;$('#fl').reset();setTimeout(()=>{if(t.dataset.m!=='Të tjera')$('#fm').value=t.dataset.m;instOpts();$('#fg').value=t.dataset.f;go();jump()},0)};
+ const cell=e=>{const t=e.target.closest('td[data-f]');if(!t)return;history.pushState(null,'','#sherbimet');showTab('sherbimet');$('#fl').reset();setTimeout(()=>{if(t.dataset.m!=='Të tjera')$('#fm').value=t.dataset.m;instOpts();$('#fg').value=t.dataset.f;go();jump()},0)};
  $('#mx').addEventListener('click',cell);$('#mx').addEventListener('keydown',e=>{if(e.key==='Enter')cell(e)});
  $('#cp').addEventListener('click',async()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
   const H=['Kodi','Shërbimi','Institucioni','Ministria','Kompleksiteti','Afati ligjor (ditë)','Institucione','Dok. nga shteti','Kush vendos','Pengesat','Rekomandimet','Lidhja'];
@@ -420,7 +424,7 @@ function bind(){
 }
 if(innerWidth<=900)$('#fdet').removeAttribute('open');
 async function getJSON(u,label){const res=await fetch(u);if(!res.ok)throw new Error(u+' '+res.status);const rd=res.body?.getReader();if(!rd)return res.json();let got=0;const parts=[];for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('#load').textContent=`Po ngarkohen ${label}… ${(got/1048576).toFixed(1)} MB`}return JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()))}
-function start(){D.forEach(r=>BY[r.n]=r);$('#load').remove();$('#t-dok').innerHTML=`Dokumentet nga shteti <b>${fmt(D.filter(counted).reduce((s,r)=>s+sdocs(r).length,0))}</b>`;$('#t-rek').innerHTML=`Rekomandimet <b>${fmt(O.orders.reduce((s,o)=>s+o.types.reduce((a,t)=>a+t.items.length,0),0))}</b>`;setup();figures();prio();orderCards();bind();render();hashOpen()}
+function start(){D.forEach(r=>BY[r.n]=r);$('#load').remove();$('#t-dok').innerHTML=`Dokumentet<span class="l"> nga shteti</span> <b>${fmt(D.filter(counted).reduce((s,r)=>s+sdocs(r).length,0))}</b>`;$('#t-rek').innerHTML=`Rekomandimet <b>${fmt(O.orders.reduce((s,o)=>s+o.types.reduce((a,t)=>a+t.items.length,0),0))}</b>`;setup();figures();prio();orderCards();bind();render();hashOpen()}
 async function load(){
  if(window.__D){D=window.__D;O=window.__O;start();return}
  O=await getJSON('orders.json','rekomandimet');D=await getJSON('services.json','shërbimet');start();
