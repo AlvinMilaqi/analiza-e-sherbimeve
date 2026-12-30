@@ -2,6 +2,7 @@
 <html lang="sq">
 <head>
 <meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Analiza e shërbimeve</title>
 <meta name="claude:search" content="Analizë e procedurave administrative pas shërbimeve publike të e-Albania, për ministrat. Katër skeda me ikona: shërbimet si karta që hapen në dritare me hapat në zyrë, afatin dhe dokumentet; pengesat sipas ministrisë; dokumentet që punonjësi i administratës mbledh për aplikantin; dhe rekomandimet sipas institucionit. Si një plan thjeshtimi administrativ.">
@@ -50,7 +51,7 @@ input,select,button{font:inherit;color:inherit}
 .fb{padding-top:18px;padding-bottom:6px;background:var(--soft);border-bottom:1px solid var(--line)}
 .fnote{margin:4px 0 8px;font-weight:700;color:var(--red);font-size:15px}
 .fnote:empty{display:none}
-.qf{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;margin:12px 0 6px;align-items:end}
+.qf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 6px;align-items:end}
 .qf label{display:grid;gap:4px;font-size:14px;font-weight:700}
 select{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);min-height:48px;font-size:16px}
 :root{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='%23141414' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='%23f0f0f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}}:root[data-theme=dark]{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='%23f0f0f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}select{-webkit-appearance:none;appearance:none;cursor:pointer;padding:10px 44px 10px 14px;background-image:var(--chev);background-position:right 14px center;background-size:18px 18px;background-repeat:no-repeat}select:hover{border-color:var(--ink)}select::-ms-expand{display:none}
@@ -85,6 +86,7 @@ details.mf[open]>summary::before{content:"−"}
 .lvl.l4 .m i:nth-child(-n+4),.lvl.l5 .m i:nth-child(-n+5){background:var(--red)}
 .tags{display:flex;flex-wrap:wrap;gap:6px}
 .tag{font-size:13px;font-weight:600;background:var(--pale);color:var(--red);border-radius:999px;padding:3px 10px;white-space:nowrap}
+.tag.cl{background:var(--red);color:#fff}
 .tag.n{background:var(--soft);color:var(--mut)}
 .go{display:flex;justify-content:space-between;align-items:center;border-top:1px solid var(--line);padding-top:10px;font-weight:800;color:var(--red)}
 .pg{display:flex;gap:10px;align-items:center;justify-content:center;margin-top:22px;flex-wrap:wrap;font-weight:600}.pg.pgt{margin:0 0 16px}.btn.x{min-width:48px;font-size:20px;padding:6px 12px}.pg .btn{min-width:56px;font-size:20px;padding:6px 14px}.pg .btn:disabled{opacity:.35;cursor:default}.pg:empty{display:none}.pg label{display:flex;gap:8px;align-items:center}.pg select{width:auto;min-width:84px;font-weight:700;border:2px solid var(--ink)}
@@ -189,9 +191,31 @@ details.svc ul{margin:0 0 10px;padding-left:18px;font-size:15px}
 @media(max-width:700px){.qf{grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;gap:8px}.qf select{padding:8px 32px 8px 10px;background-position:right 8px center;font-size:15px}.mx th[scope=row]{min-width:8.5em;font-size:14px}.mx th,.mx td{padding:8px 6px}.swipe{display:block;margin:0 0 6px;color:var(--mut);font-size:14px;font-weight:700}.tabs{position:static}.sw{padding:6px 10px;font-size:14px}.figs{grid-template-columns:1fr 1fr;gap:8px}.fig1{padding:10px}.fig1 span{font-size:13px}.tabs .wrap{gap:6px}.shb{flex-wrap:wrap;padding:4px;gap:4px}.tabs .shb a{padding:8px 10px;min-height:0}.shb .seg{width:100%}.shb .sw{flex:1;padding:6px 2px;font-size:14px;min-height:44px}.shb .sw b{display:block;margin:0;font-size:13px}.tabs a{min-height:60px;font-size:13px;flex-direction:column;gap:3px;padding:6px 4px}.tabs .shb a{flex-direction:row;font-size:16px;gap:8px}.tabs a small{display:none}.dlg{width:100vw;max-width:100vw;height:100dvh;max-height:100dvh;border-radius:0}.dlg-h{padding:14px 16px}#dlg-b{padding:14px 16px}.kv{grid-template-columns:minmax(0,1fr)}.kv dt{margin-top:6px}.qf{grid-template-columns:minmax(0,1fr)}.top10 button{grid-template-columns:40px minmax(0,1fr)}.top10 .n{grid-column:2;text-align:left}}
 @media(prefers-reduced-motion:reduce){.card{transition:none}}
 @media(max-width:380px){.qf select{font-size:14px;padding-right:28px;background-position:right 6px center;background-size:16px 16px}}
+.pl{white-space:pre-line;overflow-wrap:anywhere}.cm{margin:4px 0 10px}.rv{font-size:.9em;font-weight:600;overflow-wrap:anywhere}
+.lw{border-top:1px solid var(--line,#ddd);padding-top:8px;margin-top:8px}
+</style>
+<style>
+body.lk>:not(#login){display:none!important}
+#login{min-height:100svh;display:grid;place-items:center;padding:20px;background:var(--band)}
+body:not(.lk)>#login{display:none}
+#login form{background:var(--bg);color:var(--ink);border-radius:12px;padding:28px;width:min(400px,100%);display:grid;gap:16px}
+#login h2{margin:0;font-size:26px;font-weight:800;line-height:1.15}
+#login label{display:grid;gap:6px;font-weight:700;font-size:15px}
+#login input:not([type=checkbox]){min-height:48px;padding:8px 12px;border:2px solid var(--ink);border-radius:10px;background:var(--bg);color:var(--ink);font:inherit;font-weight:400;width:100%}
+#login input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+#login p{margin:0;color:var(--red);font-size:15px;font-weight:600}#login p:empty{display:none}
+#login .btn:disabled{opacity:.6;cursor:wait}
 </style>
 </head>
-<body>
+<body class="lk">
+<div id="login"><form>
+<h2>Analiza e shërbimeve</h2>
+<label>Përdoruesi<input name="u" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+<label>Fjalëkalimi<input name="p" type="password" autocomplete="current-password" required></label>
+<label class="chk"><input type="checkbox" name="r">Më mbaj mend në këtë pajisje</label>
+<p role="alert"></p>
+<button class="btn red">Hyr</button>
+</form></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
 <symbol id="ic-list" viewBox="0 0 24 24"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></symbol>
 <symbol id="ic-grid" viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/></symbol>
@@ -224,10 +248,14 @@ details.svc ul{margin:0 0 10px;padding-left:18px;font-size:15px}
 <div class="qf">
 <label>Ministria<select id="fm"></select></label>
 <label>Problemi<select id="fg"></select></label>
+<label>Ndryshimet<select id="fd"></select></label>
+<label>Përgjigjja e ministrisë<select id="fr"></select></label>
 <label>Renditja<select id="so"></select></label>
 <button type="reset" class="btn">Pastroni</button>
 </div>
 <details class="mf"><summary>Më shumë filtra</summary><div class="mfg">
+<label>Ligji<select id="fz"></select></label>
+<label>Lloji<select id="fq"></select></label>
 <label>Institucioni<select id="fi"></select></label>
 <label>Rekomandimi<select id="fo"></select></label>
 <label>Kush vendos<select id="fw"></select></label>
@@ -301,43 +329,69 @@ const WHO={aplikanti:'Aplikanti',sistemi:'Sistemi',institucioni:'Institucioni'};
 const FORMA={ngarkim:'Ngarkim elektronik',origjinal:'Origjinal në letër',noter:'Kopje noteriale',sistem:'Nga sistemi',e_paqarte:'Nuk thuhet'};
 const SRCL={baza:'Baza ligjore',excel:'Përshkrimi zyrtar i shërbimit',portal:'Portali e-Albania, 11.12.2026',kb:'Baza e njohurive e Diellës'};
 const FIELD={pershkrimi:'Përshkrimi',dokumentacioni:'Dokumentacioni',hapat:'Hapat',koha:'Koha',vlefshmeria:'Vlefshmëria',kosto:'Kosto',dokumente_nga_aplikanti:'Dokumente nga aplikanti',dokumente_qe_i_merr_administrata:'Dokumente që i merr administrata',jashte_funksionit:'Jashtë funksionit',description:'Përshkrimi',dokumentacioni_i_nevojshem:'Dokumentacioni',hapat_e_procedures:'Hapat',koha_e_nevojshme:'Koha',kostot:'Kostot',periudha_e_vlefshmerise:'Vlefshmëria',kujdes:'Kujdes',scope_note:'Fusha',aktet_ligjore:'Aktet ligjore',fushat_e_formularit_api:'Fushat e formularit',baza_ligjore:'Baza ligjore',burimi:'Ku u gjet'};
+const ZG={z:'Zgjidhur nga ligji',p:'Ligji e lejon, mbetet zbatimi',x:'Akti i ri e pengon ende'};
+const MR={k:'E konfirmoi',c:'Kërkoi korrigjim',q:'La koment',n:'Shtoi shërbim të ri',ps:'U përgjigj pa status',o:'Nuk u përgjigj'};
+const MG=[['Çfarë tha ministria',['k','c','q','n','ps','o']]];
+const DR={all:'Vetëm të ndryshuarat',rm:'U pasqyrua te rekomandimet',qn:'U sqarua, rekomandimet nuk ndryshuan',f:'Kaloi offline',x:'Nuk ofrohet më',rs:'Afati pret konfirmim, mungon neni',rj:'Propozimi nuk u pranua',ch:'Rekomandimet ndryshuan',nd:'Ndryshoi ligji',dt:'Afati, tarifa ose dokumentet u përditësuan',lw:'U korrigjua pas leximit të ligjit',lq:'Licencë QKB e përditësuar',mn:'Shërbime të reja nga ministritë',ad:'Licenca QKB të shtuara'};
+const DG=[['Të gjitha bashkë',['all']],['Nga përgjigjja e ministrisë',['rm','qn','f','x','rs','rj']],['Çfarë u përditësua',['ch','nd','dt','lw','lq']],['Çfarë u shtua',['mn','ad']]];
+const isK=m=>m&&m.sh&&!/^Grupi I/.test(m.sh);
+const mr=r=>{if(r.ad===3)return [];const m=r.dm,o=[];if(!m){if(!r.ns&&counted(r))o.push('o');return o}const s=(m.st||'').toLowerCase();
+ if(s.includes('offline'));else if(/korrigj/.test(s))o.push('c');else if(s.startsWith('konfirmohet'))o.push('k');else if(s.startsWith('shërbim i ri'))o.push('n');else if(!s)o.push('ps');if(isK(m))o.push('q');return o};
+const dr=r=>{if(r.ad===3)return [];const m=r.dm,b=r.b,U=b?.urdhrat||[],jm=U.some(u=>u.mj===1),o=[];
+ if(jm)o.push('rm');if(isK(m)&&!jm&&!r.rj)o.push('qn');if((m?.st||'').toLowerCase().includes('offline'))o.push('f');if(r.ns)o.push('x');if(U.some(u=>/^Ministria (jep|thotë)/.test(u.rs||'')))o.push('rs');
+ if(r.ch)o.push('ch');if((b?.nd||[]).length)o.push('nd');if(r.dt)o.push('dt');if(r.lw)o.push('lw');if(r.lq)o.push('lq');if(r.ad===2)o.push('mn');if(r.ad===1)o.push('ad');if(o.some(k=>k!=='qn'&&k!=='rs'))o.push('all');if(r.rj)o.push('rj');return o};
+const LG={gn:'Duhet ndryshuar ligji ose akti',gk:'E mbështet ligji i përgjithshëm',ga:'Bëhet pa ndryshuar ligjin',gu:'Duhet konfirmuar nga institucioni',nd:'Ligji i ri ndryshoi rekomandimin',z:'E zgjidhi ligji i ri',p:'Ligji i ri e lejon',x:'Ligji i ri e pengon ende',shf:'Citohet ligj i vjetër',u:'Ligj i cituar që nuk u verifikua'};
+const lgs=r=>{const b=BB(r),o=[];if(!b)return r.dm?.o?['shf']:o;const L=b.ligji||[];if(r.dm?.o||L.some(l=>l.gj?.s==='shf'))o.push('shf');if((b.nd||[]).length)o.push('nd');for(const k of 'zpx')if((b.urdhrat||[]).some(u=>u.zg===k))o.push(k);if(L.some(l=>!l.gj||l.gj.s==='pa'))o.push('u');for(const k of 'nkau')if((b.urdhrat||[]).some(u=>u.gv===k&&u.zg!=='z'))o.push('g'+k);return o};
+const allSt=()=>!!$('#fr').value||!!$('#fd').value;
 const PER=30;
 let D=[],BY={},O={orders:[],issuers:[]},SEL={a:true,i:false,o:false},page=0,rows=[],SRC=null,srcP=null;
 const BB=r=>r.b||(r.ih&&BY[r.ih]?.b)||null;
 const PLL=r=>r.pl||(r.ih&&BY[r.ih]?.pl)||'';
 const counted=r=>r.k!=='child'||!!r.b;
+const dtr=r=>BB(r)?.afati?.tekst||dtxt(ldays(r));
+const dts=r=>{const t=dtr(r);if(t.length<=45)return[t,''];for(const m of t.matchAll(/[:;.] |, (?=\d|vetëm|pastaj|pasi|kur |për |plus|por |me |nga |sipas|jo më|ku )| \((?=grupi|tipi|duhet|pjesa)/g)){const h=t.slice(0,m.index);if(h.length>95)break;if(/\d\S* (ditë|muaj|javë|orë|vjet)|(një|dy) muaj|menjëherë|(nuk ka|pa) afat|ditën e fundit/i.test(h)&&(h.match(/\(/g)||[]).length===(h.match(/\)/g)||[]).length){const x=t.slice(m.index).replace(/^[:;.,]?\s+/,'');return[h,x[0].toUpperCase()+x.slice(1)]}}return[t,'']};
 const kind=r=>r.off?'o':r.ina?'i':'a';
 const inState=r=>SEL[kind(r)];
 const cur=r=>counted(r)&&inState(r);
 const ldays=r=>BB(r)?.afati?.ligjor_dite??null;
-const sdocs=r=>(BB(r)?.barra?.nga_shteti||[]).filter(d=>!d.e_merr_administrata);
+const sdocs=r=>r.ns?[]:(BB(r)?.barra?.nga_shteti||[]).filter(d=>!d.e_merr_administrata);
 const ninst=r=>new Set((BB(r)?.institucionet||[]).filter(i=>i.roli!=='ankimi').map(i=>i.emri)).size;
 const dtxt=d=>d==null?'Pa afat ligjor':d===0?'Menjëherë':d+' ditë';
 const lvl=n=>`<span class="lvl l${n}"><span class="m">${'<i></i>'.repeat(5)}</span>${esc(LV[n]||'')}</span>`;
 function opts(el,pairs,all){el.innerHTML=(all?`<option value="">${esc(all)}</option>`:'')+pairs.map(([v,l])=>`<option value="${esc(v)}">${esc(l)}</option>`).join('')}
-function uniq(f){const c={};D.filter(cur).forEach(r=>{[].concat(f(r)).forEach(v=>{if(v!==''&&v!=null)c[v]=(c[v]||0)+1})});return c}
+function uniq(f,ch){const c={};D.filter(r=>cur(r)&&(ch||r.k!=='child'||r.lq)).forEach(r=>{[].concat(f(r)).forEach(v=>{if(v!==''&&v!=null)c[v]=(c[v]||0)+1})});return c}
 function sorted(c,lab){return Object.keys(c).sort((a,b)=>(lab?lab(a):a).localeCompare(lab?lab(b):b,'sq')).map(k=>[k,`${lab?lab(k):k} (${c[k]})`])}
 function setup(){
  opts($('#fm'),sorted(uniq(r=>r.m)),'Të gjitha');instOpts();
  const fc=uniq(r=>r.f);opts($('#fg'),Object.keys(FL).filter(k=>fc[k]).map(k=>[k,`${FL[k]} (${fc[k]})`]),'Të gjithë');
  const oc=uniq(r=>[...new Set((BB(r)?.urdhrat||[]).map(o=>o.lloji))]);opts($('#fo'),Object.keys(OT).filter(k=>oc[k]).map(k=>[k,`${OT[k][0]} (${oc[k]})`]),'Të gjitha');
  const wc=uniq(r=>BB(r)?.vendimmarresi?.lloji||'');opts($('#fw'),Object.keys(VL).filter(k=>wc[k]).map(k=>[k,`${VL[k]} (${wc[k]})`]),'Të gjithë');
+ $('#fd').value=$('#fr').value=$('#fz').value='';ansOpts();
+ const qc=uniq(r=>r.lq?'l':r.k==='child'?'':'s');opts($('#fq'),[['l','Licenca QKB'],['s','Shërbime të tjera']].filter(([k])=>qc[k]).map(([k,l])=>[k,`${l} (${qc[k]})`]),'Të gjitha');
  opts($('#fx'),[5,4,3,2,1].map(n=>[String(n),LV[n]]),'Të gjitha');
  opts($('#fa'),[['none','Pa afat ligjor'],['30','Deri në 30 ditë'],['31','Mbi 30 ditë']],'Të gjitha');
  opts($('#fc'),sorted(uniq(r=>r.cat||''),k=>CAT[k]||k),'Të gjitha');
  opts($('#ft'),sorted(uniq(r=>r.ty||'')),'Të gjithë');
- opts($('#fp'),[['falas','Falas'],['paid','Me pagesë']],'Të gjitha');
+ opts($('#fp'),[['falas','Falas'],['paid','Me pagesë'],['unk','Nuk dihet']],'Të gjitha');
  opts($('#so'),[['x','Më të vështirat'],['s','Më shumë dokumente nga shteti'],['d','Afati më i gjatë'],['i','Më shumë institucione'],['t','Emri (A–Zh)']]);
 }
 function instOpts(){const m=$('#fm').value,v=$('#fi').value;opts($('#fi'),sorted(uniq(r=>!m||r.m===m?r.i:'')),'Të gjitha');if([...$('#fi').options].some(o=>o.value===v))$('#fi').value=v}
-function hay(r){if(!r._h){const b=BB(r);r._h=' '+norm([r.t,r.c,r.p,r.i,r.m,...(b?.barra?.nga_shteti||[]).map(d=>d.dokumenti+' '+d.leshuesi),...(b?.institucionet||[]).map(i=>i.emri),...(r.kids||[]).map(n=>BY[n]?.t)].join(' ')).replace(/[^a-z0-9]+/g,' ')}return r._h}
+function ansOpts(){const m=$('#fm').value,grp=(id,G,L,c)=>{const e=$(id),v=e.value;e.innerHTML='<option value="">Të gjitha</option>'+G.map(([t,K])=>[t,K.filter(k=>c[k]||k===v)]).filter(([,K])=>K.length).map(([t,K])=>`<optgroup label="${t}">${K.map(k=>`<option value="${k}">${L[k]} (${c[k]||0})</option>`).join('')}</optgroup>`).join('');e.value=v},rc={};
+ D.forEach(r=>{if(!m||r.m===m)mr(r).forEach(k=>rc[k]=(rc[k]||0)+1)});grp('#fr',MG,MR,rc);
+ const dc={};D.forEach(r=>{if(!m||r.m===m)dr(r).forEach(k=>dc[k]=(dc[k]||0)+1)});grp('#fd',DG,DR,dc);
+ grp('#fz',[['Çfarë ndryshoi ligji',['nd','z','p','x']],['Çfarë kërkon rekomandimi',['gn','gk','ga','gu']],['Ligjet e cituara',['shf','u']]],LG,uniq(r=>!m||r.m===m?lgs(r):[],1))}
+function hay(r){if(!r._h){const b=BB(r);r._h=' '+norm([r.t,r.c,r.p,r.i,r.m,...(b?.barra?.nga_shteti||[]).map(d=>d.dokumenti+' '+d.leshuesi),...(b?.institucionet||[]).map(i=>i.emri),...(r.kids||[]).map(n=>BY[n]?.t),r.dm?.sh,...(b?.urdhrat||[]).map(u=>u.cfare)].join(' ')).replace(/[^a-z0-9]+/g,' ')}return r._h}
 const STOP=new Set('per te e i ne si dhe me nga ka do qe se nje une si dua kam si kush cfare ku a apo jam eshte me te mund mire'.split(' '));
 function qstems(){return norm($('#q').value).replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(t=>t.length>=3&&!STOP.has(t)).map(t=>t.length>5?t.slice(0,t.length-2):t)}
 function filt(){
- const q=qstems(),v=id=>$(id).value,kids=$('#fk').checked,need=Math.max(1,Math.ceil(q.length*0.6));
+ const q=qstems(),v=id=>$(id).value,kids=$('#fk').checked,nf=!!$('#fd').value||!!$('#fr').value||!!$('#fz').value,need=Math.max(1,Math.ceil(q.length*0.6));
  return D.filter(r=>{
-  if(!inState(r))return false;
-  if(!kids&&r.k==='child')return false;
+  if(!allSt()&&!inState(r))return false;
+  if(v('#fd')&&!dr(r).includes(v('#fd')))return false;
+  if(v('#fr')&&!mr(r).includes(v('#fr')))return false;
+  if(v('#fz')&&!lgs(r).includes(v('#fz')))return false;
+  if(v('#fq')&&(v('#fq')==='l')!==!!r.lq)return false;
+  if(!kids&&r.k==='child'&&!r.lq&&!(allSt()||(nf&&counted(r))))return false;
   if(q.length){const hs=hay(r),tt=r._t??=' '+norm(r.t+' '+(r.kbt||'')).replace(/[^a-z0-9]+/g,' ');let m=0,s=0;for(const t of q){const k=t.length<=4?' '+t:t;if(tt.includes(k)){m++;s+=3}else if(hs.includes(k)){m++;s+=1}}if(m<need)return false;r._s=s+(tt.includes(norm($('#q').value).trim())?5:0)}
   if(v('#fm')&&r.m!==v('#fm'))return false;
   if(v('#fi')&&r.i!==v('#fi'))return false;
@@ -349,48 +403,55 @@ function filt(){
   if(v('#fa')){const d=ldays(r);if(v('#fa')==='none'?d!=null:v('#fa')==='30'?!(d!=null&&d<=30):!(d>30))return false}
   if(v('#fc')&&r.cat!==v('#fc'))return false;
   if(v('#ft')&&r.ty!==v('#ft'))return false;
-  if(v('#fp')){const l=PLL(r);if(v('#fp')==='falas'?l!=='falas':l==='falas'||!l)return false}
+  if(v('#fp')){const l=PLL(r)==='falas'?'falas':['fikse','ndryshueshme'].includes(PLL(r))?'paid':'unk';if(l!==v('#fp'))return false}
   return true});
 }
 function sortRows(a){const s=$('#so').value,c=(x,y)=>x.t.localeCompare(y.t,'sq');if(qstems().length)return a.sort((x,y)=>(y._s||0)-(x._s||0)||c(x,y));
  const num={x:r=>(BB(r)?.kompleksiteti||0)*100+r.f.length,d:r=>ldays(r)??-1,s:r=>sdocs(r).length,i:r=>ninst(r)}[s];
  return a.sort(num?(x,y)=>num(y)-num(x)||c(x,y):c)}
 function card(r){const b=BB(r),d=ldays(r),sd=sdocs(r).length,ni=ninst(r);
- const tg=r.f.slice(0,3).map(f=>`<span class="tag" title="${esc(FLT[f])}">${esc(FL[f])}</span>`).join('')+(r.f.length>3?`<span class="tag n">+${r.f.length-3}</span>`:'');
+ const tg=(r.ns?'<span class="tag cl">Nuk ofrohet më</span>':'')+r.f.slice(0,3).map(f=>`<span class="tag" title="${esc(FLT[f])}">${esc(FL[f])}</span>`).join('')+(r.f.length>3?`<span class="tag n">+${r.f.length-3}</span>`:'');
  return `<button class="card" type="button" data-n="${esc(r.n)}" aria-haspopup="dialog"><div><div class="t">${esc(r.t)}</div><div class="o">${esc(r.i)}</div></div>
  ${b?lvl(b.kompleksiteti||1):'<span class="o">Pa analizë</span>'}
- <div>${b?`<div class="facts"><span title="Afati sipas ligjit">${ic('clock')}${esc(dtxt(d))}</span><span title="Institucione që trajtojnë dosjen">${ic('bank')}${ni} ${ni===1?'institucion':'institucione'}</span><span title="Dokumente që punonjësi i administratës mbledh për aplikantin">${ic('doc')}${sd} ${sd===1?'dokument':'dokumente'}</span></div>`:''}${tg?`<div class="tags" style="margin-top:8px">${tg}</div>`:''}</div></button>`}
+ <div>${b?`<div class="facts"><span title="Afati sipas ligjit">${ic('clock')}${esc(dts(r)[0])}${dts(r)[1]?' …':''}</span><span title="Institucione që trajtojnë dosjen">${ic('bank')}${ni} ${ni===1?'institucion':'institucione'}</span>${r.lq&&!(b.barra?.nga_shteti||[]).length?'':`<span title="Dokumente që punonjësi i administratës mbledh për aplikantin">${ic('doc')}${sd} ${sd===1?'dokument':'dokumente'}</span>`}</div>`:''}${tg?`<div class="tags" style="margin-top:8px">${tg}</div>`:''}</div></button>`}
 function srcHtml(n){const s=SRC?.[n]?.s||{};
  const t=['baza','excel','portal','kb'].map(k=>{const o=s[k]||{},ks=Object.keys(o);return ks.length?`<h4>${esc(SRCL[k])}</h4>`+ks.map(f=>`<pre><b>${esc(FIELD[f]||f)}:</b> ${esc(o[f])}</pre>`).join(''):''}).join('');
  return t||'<p class="base">Nuk ka tekst burimi.</p>'}
-function loadSrc(){return srcP??=fetch('more.json').then(r=>r.json()).then(j=>{SRC=j;document.querySelectorAll('.moreb').forEach(d=>d.innerHTML=moreHtml(BY[d.dataset.n]))}).catch(()=>{srcP=null;document.querySelectorAll('.moreb').forEach(b=>b.innerHTML='<p class="base">Të dhënat nuk u ngarkuan.</p>')})}
+function loadSrc(){return srcP??=openBin('more.bin').then(j=>{SRC=j;document.querySelectorAll('.moreb').forEach(d=>d.innerHTML=moreHtml(BY[d.dataset.n]))}).catch(()=>{srcP=null;document.querySelectorAll('.moreb').forEach(b=>b.innerHTML='<p class="base">Të dhënat nuk u ngarkuan.</p>')})}
 function moreHtml(r){const w=SRC?.[r.n]?.w||(r.ih&&SRC?.[r.ih]?.w);const L=[];
  if(w)L.push(`<h4>Hapat në e-Albania</h4><ol class="ul">${(w.hapat||[]).map(h=>`<li>${esc(WHO[h.kush]||'')}: ${esc(h.hapi)}</li>`).join('')}</ol>
  <dl class="kv"><dt>Kanali</dt><dd>${esc(KAN[w.kanali]||'')}</dd><dt>Tarifa</dt><dd>${esc(w.pagesa?.tekst||'')}</dd><dt>Koha në portal</dt><dd>${esc(w.koha?.tekst||'')}</dd><dt>Vlefshmëria</dt><dd>${esc(w.vlefshmeria||'Nuk thuhet')}</dd><dt>Rezultati</dt><dd>${esc(w.rezultati?.cfare||'')}</dd><dt>Të dhënat e formularit</dt><dd>${esc((w.te_dhenat||[]).join(', ')||'Nuk thuhen')}</dd></dl>`);
  L.push(`<dl class="kv"><dt>Kategoria</dt><dd>${esc(CAT[r.cat]||r.cat||'Nuk ka')}</dd><dt>Lloji</dt><dd>${esc(STY[r.st]||r.st||'Nuk ka')}</dd><dt>Për kë</dt><dd>${esc(r.ty||'')}</dd><dt>Kodi</dt><dd>${esc(r.c||r.p||'Pa kod')}</dd>${r.sy?`<dt>Sistemi i brendshëm</dt><dd>${esc(r.sy)}</dd>`:''}</dl>`);
- if(r.kids)L.push(`<h4>Opsionet brenda (${r.kids.length})</h4><ul class="ul">${r.kids.map(n=>`<li>${esc(BY[n]?.t)}</li>`).join('')}</ul>`);
+ if(r.kids)L.push(`<h4>Opsionet brenda (${r.kids.length})</h4><ul class="ul">${r.kids.map(n=>`<li>${esc(BY[n]?.t)}${BY[n]?.ns?' <b>(nuk ofrohet më)</b>':''}</li>`).join('')}</ul>`);
+ const mx=SRC?.[r.n]?.x;if(mx)L.push(`<h4>Nga tabela e ministrisë</h4><dl class="kv">${xRows(mx)}</dl>`);
  L.push(`<h4>Tekstet burimore</h4><div class="src">${srcHtml(r.n)}</div>${r.u?`<p><a href="${esc(r.u)}" target="_blank" rel="noopener">Hapeni në e-Albania</a></p>`:''}`);
  return L.join('')}
-function detail(r){const b=BB(r);if(!b)return '<p class="note">Asnjë burim nuk e përshkruan procedurën.</p>';
+const xRows=x=>Object.entries(x||{}).map(([k,v])=>`<dt>${esc(k)}</dt><dd class="pl">${esc(v.join('\n'))}</dd>`).join('');
+function dmHtml(m){const row=(k,v)=>v?`<dt>${k}</dt><dd class="pl">${esc(v)}</dd>`:'';
+ return `<details class="x dm" open><summary>Përgjigjja e ministrisë${m.st&&m.st.length<40?` <span class="tag n">${esc(m.st)}</span>`:''}</summary>${m.pp?'<p class="note">Vlerësim paraprak: institucioni ende nuk e ka konfirmuar zyrtarisht.</p>':''}${m.sh?`<h4>Komenti</h4><p class="pl cm">${esc(m.sh)}</p>`:''}<dl class="kv">${row('Konfirmimi',m.st&&m.st.length>=40?m.st:'')}${row('Baza ligjore',m.l)}${row('Neni',m.ne)}${row('Akte nënligjore',m.na)}${row('Dokumenti përfundimtar',m.dk)}${row('Afati ligjor',m.af)}${xRows(m.x)}</dl>${(m.h||[]).length?`<h4>Hapat e brendshëm</h4><ol class="ul">${m.h.map(s=>`<li><b>${esc(s.v)}</b>${[s.r,s.k&&'koha reale: '+s.k,s.m,s.s&&'sistemi: '+s.s,s.a&&'afati: '+s.a,s.l].filter(Boolean).length?`<br><span class="base">${esc([s.r,s.k&&'koha reale: '+s.k,s.m,s.s&&'sistemi: '+s.s,s.a&&'afati: '+s.a,s.l].filter(Boolean).join(' · '))}</span>`:''}</li>`).join('')}</ol>`:'<p class="base">Hapat e brendshëm nuk janë plotësuar.</p>'}</details>`}
+function detail(r){const b=BB(r);if(!b)return `<p class="note">${r.ad===2?'Shërbim që e shtoi ministria. Më poshtë është çfarë shkroi ajo; ende nuk ka analizë dhe rekomandime.':'Asnjë burim nuk e përshkruan procedurën.'}</p>`+(r.dm?dmHtml(r.dm):'');
  const par=r.ih?BY[r.ih]:null,a=b.afati||{},ba=b.barra||{},v=b.vendimmarresi||{},d=a.ligjor_dite,ns=ba.nga_shteti||[],sd=ns.filter(x=>!x.e_merr_administrata),ni=ninst(r);
  const H=[];
- if(par)H.push(`<p class="note">Opsion brenda shërbimit <b>${esc(par.t)}</b>; tregohet procedura e shërbimit prind.</p>`);
- if(r.ina)H.push('<p class="note">Shërbim joaktiv: jashtë funksionit ose i hequr nga portali.</p>');
+ if(par&&!r.b)H.push(`<p class="note">Opsion brenda shërbimit <b>${esc(par.t)}</b>; tregohet procedura e shërbimit prind.</p>`);
+ if(r.ns)H.push(`<p class="note"><b>Nuk ofrohet më.</b> ${esc(r.ns)}${kind(r)==='a'?' Në e-Albania ende del si aktiv.':''} Analiza më poshtë është e mëparshme.</p>`);
+ if(r.ina&&!r.lq)H.push('<p class="note">Shërbim joaktiv: jashtë funksionit ose i hequr nga portali.</p>');
  H.push(`<p class="sum">${esc(b.permbledhje)}</p>`);
  H.push(`<div class="tiles">
- <div class="tile${d==null||d>30?' bad':''}"><div class="h">${ic('clock')}Afati sipas ligjit</div><div class="v">${esc(dtxt(d))}</div><div class="s">${d==null?'Vlen 60 ditë (KPA, neni 91)':esc(a.baza||'')}</div></div>
+ <div class="tile${(d==null&&!a.tekst)||d>30?' bad':''}"><div class="h">${ic('clock')}Afati sipas ligjit</div><div class="v">${esc(dts(r)[0])}</div><div class="s">${dts(r)[1]?esc(dts(r)[1])+'<br>':''}${d==null&&!a.tekst?'Vlen 60 ditë (KPA, neni 91)':esc(a.baza||'')}</div></div>
  <div class="tile${['komision','ministri','keshilli_ministrave'].includes(v.lloji)?' bad':''}"><div class="h">${ic('user')}Kush vendos</div><div class="v">${esc(VL[v.lloji]||'Nuk thuhet')}</div><div class="s">${esc(v.kush||'')}</div></div>
  <div class="tile${ni>=3?' bad':''}"><div class="h">${ic('bank')}Institucione</div><div class="v">${ni}</div><div class="s">${esc((b.institucionet||[]).map(i=>i.emri).slice(0,3).join(', '))}</div></div>
- <div class="tile${sd.length?' bad':''}"><div class="h">${ic('doc')}Dokumente nga shteti</div><div class="v">${sd.length}</div><div class="s">që punonjësi i administratës mbledh për aplikantin</div></div>
- <div class="tile${ba.paraqitje?' bad':''}"><div class="h">${ic('walk')}Duhet në zyrë</div><div class="v">${ba.paraqitje?'Po':'Jo'}</div><div class="s">${esc(ba.paraqitje||'')}</div></div>
+ <div class="tile${sd.length?' bad':''}"><div class="h">${ic('doc')}Dokumente nga shteti</div><div class="v">${ba.pa||(r.lq&&!ns.length)?'–':sd.length}</div><div class="s">${ba.pa?'Lista nuk u gjet e plotë':r.lq&&!ns.length?'Nuk u analizuan':r.lq?'që i kërkohen aplikantit':'që punonjësi i administratës mbledh për aplikantin'}</div></div>
+ <div class="tile${ba.paraqitje?' bad':''}"><div class="h">${ic('walk')}Duhet në zyrë</div><div class="v">${r.lq?'–':ba.paraqitje?'Po':'Jo'}</div><div class="s">${r.lq?'Aktet nuk e thonë':esc(ba.paraqitje||'')}</div></div>
  </div>`);
  const L=[],R=[];
  L.push(`<div class="sec"><h3>${ic('route')}Si ecën dosja</h3><ol class="route">${(b.procedura||[]).map((s,i)=>`<li><span class="n">${i+1}</span><div><div class="w">${esc(s.kush)}</div>${esc(s.veprimi)}${s.afati_dite!=null||s.baza?`<div class="m">${s.afati_dite!=null?esc(s.afati_dite)+' ditë':''}${s.afati_dite!=null&&s.baza?' · ':''}${esc(s.baza||'')}</div>`:''}</div></li>`).join('')||'<li><span class="n">?</span><div>Nuk përshkruhet në burime.</div></li>'}</ol></div>`);
- R.push(`<div class="sec"><h3>${ic('doc')}Çfarë sjell aplikanti</h3>${ns.length?`<ul class="docs">${ns.map(x=>`<li><b>${esc(x.dokumenti)}</b><span class="s">Lëshon: ${esc(x.leshuesi)} · ${x.e_merr_administrata?'e merr administrata':'e sjell aplikanti'}</span>${x.eal?`<br><span class="ea">${x.eal[0]==='ID'?'Identiteti vërtetohet me hyrjen në e-Albania':'e-Albania e lëshon tashmë me vulë elektronike'}</span>`:''}</li>`).join('')}</ul>`:'<p class="base">Asnjë dokument nga institucione të tjera.</p>'}${(ba.private||[]).length?`<p class="base" style="margin-top:8px">Të tjera: ${esc(ba.private.join('; '))}</p>`:''}<p class="base" style="margin-top:8px">Pagesa: ${esc(ba.pagesa||'Nuk thuhet')}${ba.noterizim?' · kopje noteriale':''}${ba.origjinale?' · origjinale në letër':''}</p></div>`);
+ R.push(`<div class="sec"><h3>${ic('doc')}Çfarë sjell aplikanti</h3>${ns.length?`<ul class="docs">${ns.map(x=>`<li><b>${esc(x.dokumenti)}</b><span class="s">Lëshon: ${esc(x.leshuesi)} · ${x.e_merr_administrata?'e merr administrata':'e sjell aplikanti'}</span>${x.eal?`<br><span class="ea">${x.eal[0]==='ID'?'Identiteti vërtetohet me hyrjen në e-Albania':'e-Albania e lëshon tashmë me vulë elektronike'}</span>`:''}</li>`).join('')}</ul>`:`<p class="base">${ba.pa?'Lista e dokumenteve është në aktin e sektorit dhe nuk u gjet e plotë.':r.lq?'Licencë joaktive: dokumentet nuk u analizuan.':'Asnjë dokument nga institucione të tjera.'}</p>`}${(ba.private||[]).length?`<p class="base" style="margin-top:8px">Të tjera: ${esc(ba.private.join('; '))}</p>`:''}<p class="base" style="margin-top:8px">Pagesa: ${esc(ba.pagesa||'Nuk thuhet')}${ba.noterizim?' · kopje noteriale':''}${ba.origjinale?' · origjinale në letër':''}</p>${ba.src?`<p class="base">Burimi i listës: ${esc(ba.src)}</p>`:''}</div>`);
  if((b.problemet||[]).length)R.push(`<div class="sec"><h3>${ic('alert')}Problemet</h3><ul class="probs">${b.problemet.map(p=>`<li><b>${esc(PL[p.lloji]||'')}:</b> ${esc(p.pershkrim)}</li>`).join('')}</ul></div>`);
  H.push(`<div class="cols"><div>${L.join('')}</div><div>${R.join('')}</div></div>`);
- if((b.urdhrat||[]).length)H.push(`<details class="x" open><summary>Rekomandimet (${b.urdhrat.length})</summary><ul class="ul">${b.urdhrat.map(o=>`<li><b>${esc(o.to||o.kujt)}:</b> ${esc(o.cfare)}${o.baza?` <span class="base">(${esc(o.baza)})</span>`:''}</li>`).join('')}</ul></details>`);
- H.push(`<details class="x"><summary>Afatet, ankimi dhe ligji</summary><dl class="kv"><dt>Afati sipas ligjit</dt><dd>${esc(dtxt(d))}${a.baza?` (${esc(a.baza)})`:''}</dd><dt>Afati i deklaruar</dt><dd>${a.deklaruar_dite!=null?esc(a.deklaruar_dite)+' ditë':'Nuk thuhet'}</dd><dt>Miratim në heshtje</dt><dd>${esc(HS[a.heshtje]||'Nuk thuhet')}${a.baza_heshtje?` (${esc(a.baza_heshtje)})`:''}</dd><dt>Ankimi</dt><dd>${esc(b.ankimi||'Nuk thuhet')}</dd></dl><h4>Baza ligjore</h4><ul class="ul">${(b.ligji||[]).map(l=>`<li>${esc(l.akti)}${l.nene?`, ${esc(l.nene)}`:''}</li>`).join('')||'<li>Nuk thuhet</li>'}</ul><h4>Institucionet</h4><div class="chips">${(b.institucionet||[]).map(i=>`<span class="chip">${esc(i.emri)}<i>${esc(ROLE[i.roli]||'')}</i></span>`).join('')}</div></details>`);
+ if((b.nd||[]).length)H.push(`<details class="x" open><summary>Çfarë ndryshoi ligji (${b.nd.length})</summary>${b.nd.map(o=>`<dl class="kv lw"><dt>Ligji i ri</dt><dd>${esc(o.l)}</dd><dt>Më parë</dt><dd>${esc(o.p)}</dd><dt>Tani</dt><dd><b>${esc(o.t)}</b>${ZG[o.s]?` <span class="tag n">${ZG[o.s]}</span>`:''}</dd></dl>`).join('')}</details>`);
+ if(r.dm)H.push(dmHtml(r.dm));
+ if((b.urdhrat||[]).length)H.push(`<details class="x" open><summary>Rekomandimet (${b.urdhrat.length})</summary><ul class="ul">${b.urdhrat.map(o=>`<li>${ZG[o.zg]?`<span class="tag n">${ZG[o.zg]}</span> `:''}<b>${esc(o.to||o.kujt)}:</b> ${esc(o.cfare)}${o.baza?` <span class="base">(${esc(o.baza)})</span>`:''}${o.mj?`<br><span class="rv">${o.mj===2?'Nuk pajtohet me përgjigjen e ministrisë':r.dm&&r.dm.sh?'Nga komenti i ministrisë':'Nga përgjigjja e ministrisë'}${r.dm&&r.dm.pp?' (paraprak, i pakonfirmuar)':''}</span>`:''}${o.rs?`<br><span class="base">${esc(o.rs)}</span>`:''}</li>`).join('')}</ul></details>`);
+ H.push(`<details class="x"><summary>Afatet, ankimi dhe ligji</summary><dl class="kv"><dt>Afati sipas ligjit</dt><dd>${esc(dtr(r))}${a.baza?` (${esc(a.baza)})`:''}</dd><dt>Afati i deklaruar</dt><dd>${a.deklaruar_dite!=null?esc(a.deklaruar_dite)+' ditë':'Nuk thuhet'}</dd><dt>Miratim në heshtje</dt><dd>${esc(HS[a.heshtje]||'Nuk thuhet')}${a.baza_heshtje?` (${esc(a.baza_heshtje)})`:''}</dd><dt>Ankimi</dt><dd>${esc(b.ankimi||'Nuk thuhet')}</dd></dl><h4>Baza ligjore</h4><ul class="ul">${(b.ligji||[]).map(l=>`<li>${esc(l.akti)}${l.nene?`, ${esc(l.nene)}`:''}${l.gj?`<div class="rv"${l.gj.s==='shf'?' style="color:var(--red,#b3261e)"':''}>${esc(l.gj.t)}</div>`:''}</li>`).join('')||'<li>Nuk thuhet</li>'}</ul><h4>Institucionet</h4><div class="chips">${(b.institucionet||[]).map(i=>`<span class="chip">${esc(i.emri)}<i>${esc(ROLE[i.roli]||'')}</i></span>`).join('')}</div></details>`);
  H.push(`<details class="x more"><summary>Më shumë: portali dhe burimet</summary><div class="moreb" data-n="${esc(r.n)}">${SRC?moreHtml(r):'<p class="base">Po ngarkohen…</p>'}</div></details>`);
  return H.join('')}
 function render(){
@@ -407,17 +468,17 @@ const nb=s=>s.replace(/\s+/g,' ').trim().replace(/[.;]+$/,'').replace(/^Ligji\b/
 const dk=d=>(d.dokumenti||'').replace(/\s+/g,' ').trim().slice(0,80);
 function agg(sel){
  const S=sel.filter(r=>r.b),G={};
- S.forEach(r=>(r.b.urdhrat||[]).forEach(o=>{((G[o.to]??={})[o.lloji]??=[]).push({n:r.n,c:o.cfare||'',b:o.baza||''})}));
+ S.forEach(r=>(r.b.urdhrat||[]).forEach(o=>{if(o.zg==='z')return;((G[o.to]??={})[o.lloji]??=[]).push({n:r.n,c:o.cfare||'',b:o.baza||''})}));
  const top=o=>Object.entries(o).sort((a,b)=>b[1]-a[1]);
  const orders=Object.entries(G).map(([to,types])=>{const T=Object.entries(types).map(([t,L])=>{const bs={},ds={};L.forEach(l=>{l.b.split(/;|·/).forEach(p=>{p=p.trim();if(p){p=nb(p);bs[p]=(bs[p]||0)+1}});if(t==='merr_vete_dokumentin'||t==='hap_te_dhenat')(BY[l.n].b.barra?.nga_shteti||[]).forEach(d=>{if(d.e_merr_administrata)return;if(t==='hap_te_dhenat'&&to!==AKSHI&&d.iss!==to)return;const k=dk(d);ds[k]=(ds[k]||0)+1})});return {t,n:new Set(L.map(l=>l.n)).size,items:L.map(l=>[l.n,l.c]),bases:top(bs).slice(0,3).map(x=>x[0]),docs:top(ds).slice(0,6)}}).sort((a,b)=>b.n-a.n);return {to,n:new Set(T.flatMap(t=>t.items.map(i=>i[0]))).size,types:T}}).sort((a,b)=>b.n-a.n);
  const I={},R=new Set();
- S.forEach(r=>(r.b.barra?.nga_shteti||[]).forEach(d=>{if(d.e_merr_administrata)return;const k=dk(d);((I[d.iss||d.leshuesi]??={})[k]??=new Set()).add(r.n);if(d.eal&&d.eal[0]!=='ID')R.add(k)}));
+ S.forEach(r=>(r.ns?[]:r.b.barra?.nga_shteti||[]).forEach(d=>{if(d.e_merr_administrata)return;const k=dk(d);((I[d.iss||d.leshuesi]??={})[k]??=new Set()).add(r.n);if(d.eal&&d.eal[0]!=='ID')R.add(k)}));
  const issuers=Object.entries(I).map(([to,v])=>({to,n:new Set(Object.values(v).flatMap(s=>[...s])).size,docs:Object.entries(v).map(([d,s])=>[d,s.size,R.has(d)]).sort((a,b)=>b[1]-a[1]).slice(0,8)})).sort((a,b)=>b.n-a.n);
  return {orders,issuers};
 }
 function update(){rows=sortRows(filt());O=agg(rows);figures(rows);prio();orderCards();render();
  const on=$('#q').value.trim()||[...document.querySelectorAll('#fl select')].some(s=>s.value&&s.id!=='so')||$('#fk').checked;
- $('#fnote').textContent=on?`Filtri aktiv: ${fmt(rows.length)} ${rows.length===1?'shërbim':'shërbime'}`:''}
+ $('#fnote').textContent=on?`Filtri aktiv: ${fmt(rows.length)} ${rows.length===1?'shërbim':'shërbime'}${allSt()?', aktive dhe joaktive bashkë':''}`:''}
 function orderCards(){
  const q=norm($('#oq').value).trim(),M={};D.forEach(r=>{M[r.i]=r.m});
  const L=O.orders.filter(o=>!q||norm(o.to+' '+(M[o.to]||'')).includes(q));
@@ -445,13 +506,13 @@ function figures(sel){
 function go(){page=0;update()}
 function openDlg(r){const d=$('#dlg');$('#dlg-t').innerHTML=`<div class="t">${esc(r.t)}</div><div class="o">${esc(r.i)}${r.m&&r.m!==r.i?' · '+esc(r.m):''}</div>`;$('#dlg-b').innerHTML=detail(r);$('#dlg-b').scrollTop=0;if(!d.open){try{d.showModal()}catch{d.setAttribute('open','')}}history.replaceState(null,'','#s'+r.n)}
 function showTab(t){const V={sherbimet:'sh',pengesat:'pen',dokumentet:'dok',rekomandimet:'rek'};const k=V[t]||'sh';for(const v of Object.values(V)){$('#v-'+v).hidden=v!==k;const a=$('#t-'+v);if(v===k)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current')}}
-function toServices(fn){history.pushState(null,'','#sherbimet');showTab('sherbimet');$('#fl').reset();setTimeout(()=>{instOpts();fn();go();document.getElementById('v-sh').scrollIntoView()},0)}
+function toServices(fn){history.pushState(null,'','#sherbimet');showTab('sherbimet');$('#fl').reset();setTimeout(()=>{instOpts();fn();ansOpts();go();document.getElementById('v-sh').scrollIntoView()},0)}
 function openSvc(n){const r=BY[n];if(!r)return;showTab('sherbimet');openDlg(r)}
 function hashOpen(){const h=location.hash;if(['#rekomandimet','#dokumentet','#pengesat'].includes(h)){showTab(h.slice(1));return}showTab('sherbimet');const m=h.match(/^#s(\d+)$/);if(m&&BY[m[1]])openSvc(m[1])}
 function bind(){
- $('#fl').addEventListener('input',e=>{if(e.target.id==='fm')instOpts();go()});
+ $('#fl').addEventListener('input',e=>{if(e.target.id==='fm'){instOpts();ansOpts()}go()});
  $('#fl').addEventListener('submit',e=>e.preventDefault());
- $('#fl').addEventListener('reset',()=>setTimeout(()=>{instOpts();go()},0));
+ $('#fl').addEventListener('reset',()=>setTimeout(()=>{instOpts();ansOpts();go()},0));
  $('#oq').addEventListener('input',orderCards);
  $('#oexp').addEventListener('click',()=>document.querySelectorAll('#ords details.oc').forEach(d=>d.open=true));
  $('#ocol').addEventListener('click',()=>document.querySelectorAll('#ords details').forEach(d=>d.open=false));
@@ -474,12 +535,34 @@ function bind(){
 }
 function setState(k){if(SEL[k])return;for(const x of ['a','i','o']){SEL[x]=x===k;$('#sw-'+x).setAttribute('aria-checked',String(SEL[x]))}const q=$('#q').value;setup();$('#q').value=q;go()}
 async function getJSON(u,label){const res=await fetch(u);if(!res.ok)throw new Error(u+' '+res.status);const rd=res.body?.getReader();if(!rd)return res.json();let got=0;const parts=[];for(;;){const {done,value}=await rd.read();if(done)break;parts.push(value);got+=value.length;$('#load').textContent=`Po ngarkohen ${label}… ${(got/1048576).toFixed(1)} MB`}return JSON.parse(new TextDecoder().decode(await new Blob(parts).arrayBuffer()))}
-function start(){D.forEach(r=>BY[r.n]=r);for(const k of ['a','i','o'])$('#n'+k).textContent=fmt(D.filter(r=>r.k!=='child'&&kind(r)===k).length);$('#load').remove();$('#q').disabled=false;$('#q').placeholder=innerWidth<560?'Kërkoni shërbimin…':'Kërkoni shërbimin, institucionin ose dokumentin';setup();bind();update();hashOpen()}
+function start(){D.forEach(r=>BY[r.n]=r);for(const k of ['a','i','o'])$('#n'+k).textContent=fmt(D.filter(r=>(r.k!=='child'||r.lq)&&kind(r)===k).length);$('#load').remove();$('#q').disabled=false;$('#q').placeholder=innerWidth<560?'Kërkoni shërbimin…':'Kërkoni shërbimin, institucionin ose dokumentin';setup();bind();update();hashOpen()}
 async function load(){
  if(window.__D){D=window.__D;start();return}
- D=await getJSON('services.json','shërbimet');start();
+ D=await openBin('services.bin');document.body.classList.remove('lk');start();
 }
-load().catch(e=>{$('#load').textContent='Të dhënat nuk u ngarkuan: '+e.message});
+const KS='analiza-k',bins={};let KEY;
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),un64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+function getBin(u){return bins[u]??=fetch(u).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.arrayBuffer()}).catch(e=>{delete bins[u];throw e})}
+const impKey=raw=>crypto.subtle.importKey('raw',raw,'AES-GCM',false,['decrypt']);
+async function openBin(u){const b=await getBin(u),z=await crypto.subtle.decrypt({name:'AES-GCM',iv:b.slice(16,28)},KEY,b.slice(28));delete bins[u];
+ return new Response(new Blob([z]).stream().pipeThrough(new DecompressionStream('gzip'))).json()}
+function forget(){for(const s of [localStorage,sessionStorage])s.removeItem(KS)}
+async function boot(){
+ const F=$('#login form'),msg=F.querySelector('p'),btn=F.querySelector('button');
+ getBin('services.bin').catch(()=>{});
+ const old=localStorage.getItem(KS)||sessionStorage.getItem(KS);
+ if(old){try{KEY=await impKey(un64(old));await load();return}catch(e){if(e.name==='OperationError')forget()}}
+ F.u.focus();
+ F.addEventListener('submit',async e=>{e.preventDefault();msg.textContent='';btn.disabled=true;btn.textContent='Po hapet…';
+  try{
+   const b=await getBin('services.bin'),base=await crypto.subtle.importKey('raw',new TextEncoder().encode(F.u.value.trim().toLowerCase()+'\n'+F.p.value),'PBKDF2',false,['deriveBits']);
+   const raw=await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:b.slice(0,16),iterations:1000000},base,256);
+   KEY=await impKey(raw);await load();
+   forget();(F.r.checked?localStorage:sessionStorage).setItem(KS,b64(raw));F.reset();
+  }catch(err){msg.textContent=err.name==='OperationError'?'Përdoruesi ose fjalëkalimi nuk është i saktë.':'Të dhënat nuk u ngarkuan. Provoni përsëri.'}
+  btn.disabled=false;btn.textContent='Hyr'});
+}
+boot();
 }
 </script>
 </body>
