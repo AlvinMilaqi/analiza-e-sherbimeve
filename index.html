@@ -52,7 +52,7 @@ input,select,button{font:inherit;color:inherit}
 .fnote{margin:4px 0 8px;font-weight:700;color:var(--red);font-size:15px}
 .fnote:empty{display:none}
 .qf{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin:12px 0 6px;align-items:end}
-.qf label{display:grid;gap:4px;font-size:14px;font-weight:700}
+.qf label,.xp label{display:grid;gap:4px;font-size:14px;font-weight:700}
 select{width:100%;padding:10px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg);min-height:48px;font-size:16px}
 :root{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='%23141414' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='%23f0f0f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}}:root[data-theme=dark]{--chev:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3.5 6l4.5 4.5L12.5 6' fill='none' stroke='%23f0f0f0' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")}select{-webkit-appearance:none;appearance:none;cursor:pointer;padding:10px 44px 10px 14px;background-image:var(--chev);background-position:right 14px center;background-size:18px 18px;background-repeat:no-repeat}select:hover{border-color:var(--ink)}select::-ms-expand{display:none}
 select:focus-visible,button:focus-visible,summary:focus-visible,.card:focus-visible,a:focus-visible{outline:3px solid var(--red);outline-offset:2px}
@@ -168,6 +168,7 @@ button.chip:hover{border-color:var(--red)}
 .top10 .n{font-size:24px;font-weight:800;color:var(--red);white-space:nowrap;text-align:right}
 .top10 .n small{display:block;font-size:12px;color:var(--mut);font-weight:600}
 .ords{display:grid;gap:10px}
+.xp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr)) auto;gap:10px;align-items:end;margin:0 0 18px}.xp p{grid-column:1/-1;margin:0;color:var(--mut);font-size:15px}.xp select:disabled,.xp .btn:disabled{opacity:.45;cursor:default}@media(max-width:900px){.xp{grid-template-columns:minmax(0,1fr)}}#rk-min .ul{margin:0 0 8px;padding:0;list-style:none}#rk-min .ul li{margin:0;padding:10px 0;border-top:1px solid var(--line)}
 details.oc{border:1.5px solid var(--line);border-radius:12px;padding:4px 16px}
 details.oc[open]{border-color:var(--red)}
 details.oc>summary,details.ot>summary{list-style:none;cursor:pointer}
@@ -286,10 +287,20 @@ body:not(.lk)>#login{display:none}
 </div></section></div>
 
 <div id="v-rek" hidden><section class="band"><div class="wrap">
+<form class="xp" id="xp" autocomplete="off">
+<label>Ministria<select id="xm"></select></label>
+<label>Institucioni<select id="xi"></select></label>
+<label>Lloji i rekomandimit<select id="xt"></select></label>
+<button type="submit" class="btn red" id="xd">Shkarkoni në Excel</button>
+<p id="xn" role="status"></p>
+</form>
+<div class="ords" id="rk-min" hidden></div>
+<div id="rk-all">
 <ol class="top10" id="pt"></ol>
 <h2 style="font-size:22px">Sipas institucionit</h2>
 <div class="bar2"><label class="search osearch"><svg class="i"><use href="#ic-search"/></svg><input type="search" id="oq" placeholder="Kërkoni institucionin" aria-label="Kërkoni institucionin"></label><span style="display:flex;gap:8px;flex-wrap:wrap"><button class="btn" type="button" id="oexp">Hapni të gjitha</button><button class="btn" type="button" id="ocol">Mbyllni të gjitha</button></span></div>
 <div class="ords" id="ords"></div>
+</div>
 </div></section></div>
 
 <dialog id="dlg" class="dlg" aria-labelledby="dlg-t"><div class="dlg-h"><div id="dlg-t"></div><button class="btn x" type="button" id="dlg-x" aria-label="Mbyll" title="Mbyll">✕</button></div><div id="dlg-b"></div></dialog>
@@ -383,17 +394,17 @@ function ansOpts(){const m=$('#fm').value,grp=(id,G,L,c)=>{const e=$(id),v=e.val
 function hay(r){if(!r._h){const b=BB(r);r._h=' '+norm([r.t,r.c,r.p,r.i,r.m,...(b?.barra?.nga_shteti||[]).map(d=>d.dokumenti+' '+d.leshuesi),...(b?.institucionet||[]).map(i=>i.emri),...(r.kids||[]).map(n=>BY[n]?.t),r.dm?.sh,...(b?.urdhrat||[]).map(u=>u.cfare)].join(' ')).replace(/[^a-z0-9]+/g,' ')}return r._h}
 const STOP=new Set('per te e i ne si dhe me nga ka do qe se nje une si dua kam si kush cfare ku a apo jam eshte me te mund mire'.split(' '));
 function qstems(){return norm($('#q').value).replace(/[^a-z0-9 ]+/g,' ').split(/\s+/).filter(t=>t.length>=3&&!STOP.has(t)).map(t=>t.length>5?t.slice(0,t.length-2):t)}
-function filt(){
+function filt(all){
  const q=qstems(),v=id=>$(id).value,kids=$('#fk').checked,nf=!!$('#fd').value||!!$('#fr').value||!!$('#fz').value,need=Math.max(1,Math.ceil(q.length*0.6));
  return D.filter(r=>{
-  if(!allSt()&&!inState(r))return false;
+  if(!all&&!allSt()&&!inState(r))return false;
   if(v('#fd')&&!dr(r).includes(v('#fd')))return false;
   if(v('#fr')&&!mr(r).includes(v('#fr')))return false;
   if(v('#fz')&&!lgs(r).includes(v('#fz')))return false;
   if(v('#fq')&&(v('#fq')==='l')!==!!r.lq)return false;
-  if(!kids&&r.k==='child'&&!r.lq&&!(allSt()||(nf&&counted(r))))return false;
+  if(!all&&!kids&&r.k==='child'&&!r.lq&&!(allSt()||(nf&&counted(r))))return false;
   if(q.length){const hs=hay(r),tt=r._t??=' '+norm(r.t+' '+(r.kbt||'')).replace(/[^a-z0-9]+/g,' ');let m=0,s=0;for(const t of q){const k=t.length<=4?' '+t:t;if(tt.includes(k)){m++;s+=3}else if(hs.includes(k)){m++;s+=1}}if(m<need)return false;r._s=s+(tt.includes(norm($('#q').value).trim())?5:0)}
-  if(v('#fm')&&r.m!==v('#fm'))return false;
+  const fm=all?XM:v('#fm');if(fm&&r.m!==fm)return false;
   if(v('#fi')&&r.i!==v('#fi'))return false;
   if(v('#fg')&&!r.f.includes(v('#fg')))return false;
   const b=BB(r);
@@ -476,7 +487,7 @@ function agg(sel){
  const issuers=Object.entries(I).map(([to,v])=>({to,n:new Set(Object.values(v).flatMap(s=>[...s])).size,docs:Object.entries(v).map(([d,s])=>[d,s.size,R.has(d)]).sort((a,b)=>b[1]-a[1]).slice(0,8)})).sort((a,b)=>b.n-a.n);
  return {orders,issuers};
 }
-function update(){rows=sortRows(filt());O=agg(rows);figures(rows);prio();orderCards();render();
+function update(){rows=sortRows(filt());O=agg(rows);figures(rows);prio();orderCards();extract();render();
  const on=$('#q').value.trim()||[...document.querySelectorAll('#fl select')].some(s=>s.value&&s.id!=='so')||$('#fk').checked;
  $('#fnote').textContent=on?`Filtri aktiv: ${fmt(rows.length)} ${rows.length===1?'shërbim':'shërbime'}${allSt()?', aktive dhe joaktive bashkë':''}`:''}
 function orderCards(){
@@ -509,10 +520,73 @@ function showTab(t){const V={sherbimet:'sh',pengesat:'pen',dokumentet:'dok',reko
 function toServices(fn){history.pushState(null,'','#sherbimet');showTab('sherbimet');$('#fl').reset();setTimeout(()=>{instOpts();fn();ansOpts();go();document.getElementById('v-sh').scrollIntoView()},0)}
 function openSvc(n){const r=BY[n];if(!r)return;showTab('sherbimet');openDlg(r)}
 function hashOpen(){const h=location.hash;if(['#rekomandimet','#dokumentet','#pengesat'].includes(h)){showTab(h.slice(1));return}showTab('sherbimet');const m=h.match(/^#s(\d+)$/);if(m&&BY[m[1]])openSvc(m[1])}
+/* Nxjerrja e rekomandimeve sipas ministrisë */
+let XM='',XF='',XL=[];
+const KN={a:'Aktiv',i:'Joaktiv',o:'Offline'};
+const nR=n=>fmt(n)+(n===1?' rekomandim':' rekomandime'),nSh=n=>fmt(n)+(n===1?' shërbim':' shërbime');
+const byN=(L,f)=>{const c=new Map();L.forEach(x=>{const k=f(x);c.set(k,(c.get(k)||0)+1)});return [...c].sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0],'sq'))};
+const OTK=Object.keys(OT),tName=t=>OT[t]?.[0]||t;
+const xNote=(r,o)=>[ZG[o.zg],o.mj?(o.mj===2?'Nuk pajtohet me përgjigjen e ministrisë':r.dm?.sh?'Nga komenti i ministrisë':'Nga përgjigjja e ministrisë')+(r.dm?.pp?' (paraprak, i pakonfirmuar)':''):'',o.rs].filter(Boolean).map(s=>s.replace(/\.$/,'')).join('. ');
+const xRecs=()=>filt(1).flatMap(r=>(r.b?.urdhrat||[]).filter(o=>o.zg!=='z').map(o=>({r,o})));
+function extract(){
+ if($('#fm').value!==XF){XF=XM=$('#fm').value;$('#xi').value=$('#xt').value=''}
+ const mc=byN(D.flatMap(r=>(r.b?.urdhrat||[]).filter(o=>o.zg!=='z').map(()=>r)),r=>r.m).sort((a,b)=>a[0].localeCompare(b[0],'sq'));
+ opts($('#xm'),mc.map(([k,n])=>[k,`${k} (${fmt(n)})`]),'Të gjitha');$('#xm').value=XM;
+ const A=xRecs(),keep=(id,L,all)=>{const v=$(id).value;opts($(id),L,all);$(id).value=L.some(x=>x[0]===v)?v:''};
+ $('#xi').disabled=!XM;keep('#xi',XM?byN(A,x=>x.r.i).map(([k,n])=>[k,`${k} (${fmt(n)})`]):[],'Të gjitha');
+ const vi=$('#xi').value,B=vi?A.filter(x=>x.r.i===vi):A,tc=Object.fromEntries(byN(B,x=>x.o.lloji));
+ keep('#xt',OTK.filter(k=>tc[k]).map(k=>[k,`${tName(k)} (${fmt(tc[k])})`]),'Të gjitha');
+ const vt=$('#xt').value||$('#fo').value,ord=byN(B,x=>XM?x.r.i:x.r.m).map(x=>x[0]);
+ XL=(vt?B.filter(x=>x.o.lloji===vt):B).sort((a,b)=>(XM?0:ord.indexOf(a.r.m)-ord.indexOf(b.r.m))||(XM?ord.indexOf(a.r.i)-ord.indexOf(b.r.i):a.r.i.localeCompare(b.r.i,'sq'))||OTK.indexOf(a.o.lloji)-OTK.indexOf(b.o.lloji)||a.r.t.localeCompare(b.r.t,'sq'));
+ const sv=new Set(XL.map(x=>x.r.n)),kc={a:0,i:0,o:0};sv.forEach(n=>kc[kind(BY[n])]++);
+ $('#xn').textContent=XL.length?`${nR(XL.length)} për ${nSh(sv.size)} (${fmt(kc.a)} aktive, ${fmt(kc.i)} joaktive, ${fmt(kc.o)} offline). Skedari i përfshin të gjitha.`:'Asnjë rekomandim për këtë zgjedhje.';
+ $('#xd').disabled=!XL.length;$('#rk-all').hidden=!!XM;$('#rk-min').hidden=!XM;
+ $('#rk-min').innerHTML=!XM?'':byN(XL,x=>x.r.i).map(([i,n],_,a)=>{const I=XL.filter(x=>x.r.i===i);return `<details class="oc"${a.length===1?' open':''}><summary><div><h3>${esc(i)}</h3><div class="c">${nR(n)} · ${nSh(new Set(I.map(x=>x.r.n)).size)}</div></div></summary>${byN(I,x=>x.o.lloji).map(([t,c])=>`<details class="ot"><summary><b>${esc(tName(t))}</b><span>${nR(c)}</span></summary><ul class="ul">${I.filter(x=>x.o.lloji===t).map(({r,o})=>`<li><button class="lnk" type="button" data-go="${esc(r.n)}">${esc(r.t)}</button><br>${esc(o.cfare)}${o.to&&o.to!==r.i?` <span class="base">(${esc(o.to)})</span>`:''}</li>`).join('')}</ul></details>`).join('')}</details>`}).join('');
+}
+/* Excel pa librari: tabela të thjeshta në një zip pa ngjeshje */
+function zip(files){const T=Array.from({length:256},(_,n)=>{for(let k=0;k<8;k++)n=n&1?0xEDB88320^(n>>>1):n>>>1;return n>>>0}),te=new TextEncoder(),out=[],cd=[];let off=0,cl=0;
+ const hd=(sz,F)=>{const b=new Uint8Array(sz),v=new DataView(b.buffer);let p=0;for(const [n,x] of F){n===4?v.setUint32(p,x,true):v.setUint16(p,x,true);p+=n}return b};
+ for(const [name,txt] of files){const nm=te.encode(name),d=te.encode(txt);let c=0xFFFFFFFF;for(const x of d)c=T[(c^x)&255]^(c>>>8);c=(c^0xFFFFFFFF)>>>0;
+  const m=[[2,20],[2,0x800],[2,0],[2,0],[2,33],[4,c],[4,d.length],[4,d.length],[2,nm.length],[2,0]];
+  out.push(hd(30,[[4,0x04034b50],...m]),nm,d);cd.push(hd(46,[[4,0x02014b50],[2,20],...m,[2,0],[2,0],[2,0],[4,0],[4,off]]),nm);off+=30+nm.length+d.length;cl+=46+nm.length}
+ return new Blob([...out,...cd,hd(22,[[4,0x06054b50],[2,0],[2,0],[2,files.length],[2,files.length],[4,cl],[4,off],[2,0]])],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+const xe=s=>esc(String(s).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,''));
+const xc=n=>{let s='';for(n++;n;n=Math.floor((n-1)/26))s=String.fromCharCode(65+(n-1)%26)+s;return s};
+/* rreshti: {h:lartësia, c:[[vlera,stili],...]} */
+function sheet(W,R,o){return `<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><sheetPr><pageSetUpPr fitToPage="1"/></sheetPr><sheetViews><sheetView workbookViewId="0" showGridLines="0"${o.on?' tabSelected="1"':''}>${o.fz?`<pane ySplit="${o.fz}" topLeftCell="A${o.fz+1}" activePane="bottomLeft" state="frozen"/>`:''}</sheetView></sheetViews><cols>${W.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols><sheetData>${R.map((r,i)=>`<row r="${i+1}"${r.h?` ht="${r.h}" customHeight="1"`:''}>${r.c.map(([v,s],j)=>{const a=`r="${xc(j)}${i+1}" s="${s}"`;return v===''||v==null?`<c ${a}/>`:typeof v==='number'?`<c ${a}><v>${v}</v></c>`:`<c ${a} t="inlineStr"><is><t xml:space="preserve">${xe(v)}</t></is></c>`}).join('')}</row>`).join('')}</sheetData>${o.af?`<autoFilter ref="${o.af}"/>`:''}${o.mg?.length?`<mergeCells count="${o.mg.length}">${o.mg.map(m=>`<mergeCell ref="${m}"/>`).join('')}</mergeCells>`:''}<pageMargins left="0.4" right="0.4" top="0.5" bottom="0.5" header="0.3" footer="0.3"/><pageSetup paperSize="9" orientation="landscape" fitToWidth="1" fitToHeight="0"/></worksheet>`}
+function xlsx(){
+ const who=$('#xi').value||XM||'Të gjitha ministritë',gk=x=>XM?x.r.i:x.r.m,types=OTK.filter(t=>XL.some(x=>x.o.lloji===t)),lines=(s,w)=>String(s||'').split('\n').reduce((a,l)=>a+Math.max(1,Math.ceil(l.length*1.12/w)),0);
+ const d=new Date(),day=`${d.getDate()}.${d.getMonth()+1}.${d.getFullYear()}`,nS=L=>new Set(L.map(x=>x.r.n)).size;
+ const S=[],mg=[],W1=[46,12,14,...types.map(()=>14)],last=Math.max(W1.length-1,8);while(W1.length<=last)W1.push(14);
+ const span=(a,b)=>mg.push(`${xc(a)}${S.length}:${xc(b)}${S.length}`);
+ S.push({h:28,c:[['Rekomandimet: '+who,1]]});S.push({c:[[`${nR(XL.length)} për ${nSh(nS(XL))}${$('#xt').value?', vetëm: '+tName($('#xt').value):''}. Nxjerrë më ${day}. Lista e plotë është te fleta “Rekomandimet”.`,7]]});S.push({c:[]});
+ S.push({h:62,c:[[XM?'Institucioni':'Ministria',2],['Shërbime',2],['Rekomandime',2],...types.map(t=>[tName(t),2])]});
+ for(const [k,n] of byN(XL,gk)){const L=XL.filter(x=>gk(x)===k);S.push({h:15*lines(k,46)+4,c:[[k,3],[nS(L),4],[n,6],...types.map(t=>[L.filter(x=>x.o.lloji===t).length||'',4])]})}
+ S.push({h:20,c:[['Gjithsej',5],[nS(XL),6],[XL.length,6],...types.map(t=>[XL.filter(x=>x.o.lloji===t).length,6])]});S.push({c:[]});
+ S.push({h:20,c:[['Lloji i rekomandimit',2],['Sa',2],['Çfarë do të thotë',2],...Array(last-2).fill(['',2])]});span(2,last);
+ for(const t of types){const p=OT[t][1];S.push({h:Math.max(20,15*lines(p,14*(last-1))+4),c:[[tName(t),3],[XL.filter(x=>x.o.lloji===t).length,4],[p,3],...Array(last-2).fill(['',3])]});span(2,last)}
+ S.push({c:[]});S.push({h:20,c:[['A duhet ndryshuar ligji?',2],['Sa',2]]});
+ for(const k of 'aknu'){const n=XL.filter(x=>x.o.gv===k).length;if(n)S.push({h:20,c:[[LG['g'+k],3],[n,4]]})}
+ const C=[...(XM?[]:[['Ministria',26,x=>x.r.m]]),['Institucioni',28,x=>x.r.i],['Lloji i rekomandimit',22,x=>tName(x.o.lloji)],['Shërbimi',42,x=>x.r.t],['Rekomandimi',58,x=>x.o.cfare],['Kush duhet ta bëjë',28,x=>x.o.to||x.o.kujt],['A duhet ndryshuar ligji?',22,x=>LG['g'+x.o.gv]||''],['Baza ligjore',34,x=>x.o.baza],['Shënim',34,x=>xNote(x.r,x.o)],['Gjendja e shërbimit',14,x=>x.r.ns?'Nuk ofrohet më':KN[kind(x.r)]],['Kodi në e-Albania',12,x=>x.r.c||'']];
+ const ri=C.findIndex(c=>c[0]==='Rekomandimi'),R=[{h:34,c:C.map(c=>[c[0],2])},...XL.map(x=>{const v=C.map(c=>c[2](x)||'');return{h:Math.min(400,15*Math.max(...v.map((t,i)=>lines(t,C[i][1])))+5),c:v.map((t,i)=>[t,i===ri?5:3])}})];
+ const ref=`A1:${xc(C.length-1)}${R.length}`,abs=`Rekomandimet!$A$1:$${xc(C.length-1)}$${R.length}`,H='<?xml version="1.0" encoding="UTF-8" standalone="yes"?>',M='http://schemas.openxmlformats.org/spreadsheetml/2006/main',P='http://schemas.openxmlformats.org/package/2006/',O='http://schemas.openxmlformats.org/officeDocument/2006/relationships',Y='application/vnd.openxmlformats-officedocument.spreadsheetml.';
+ const xf=(f,l,b,al)=>`<xf numFmtId="0" fontId="${f}" fillId="${l}" borderId="${b}" xfId="0" applyFont="1" applyFill="1" applyBorder="1" applyAlignment="1"><alignment ${al}/></xf>`,wr='vertical="top" wrapText="1"',ce='horizontal="center" vertical="top"';
+ const blob=zip([
+ ['[Content_Types].xml',`${H}<Types xmlns="${P}content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="${Y}sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="${Y}worksheet+xml"/><Override PartName="/xl/worksheets/sheet2.xml" ContentType="${Y}worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="${Y}styles+xml"/></Types>`],
+ ['_rels/.rels',`${H}<Relationships xmlns="${P}relationships"><Relationship Id="rId1" Type="${O}/officeDocument" Target="xl/workbook.xml"/></Relationships>`],
+ ['xl/workbook.xml',`${H}<workbook xmlns="${M}" xmlns:r="${O}"><sheets><sheet name="Përmbledhje" sheetId="1" r:id="rId1"/><sheet name="Rekomandimet" sheetId="2" r:id="rId2"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="1" hidden="1">${abs}</definedName><definedName name="_xlnm.Print_Titles" localSheetId="1">Rekomandimet!$1:$1</definedName></definedNames></workbook>`],
+ ['xl/_rels/workbook.xml.rels',`${H}<Relationships xmlns="${P}relationships"><Relationship Id="rId1" Type="${O}/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="${O}/worksheet" Target="worksheets/sheet2.xml"/><Relationship Id="rId3" Type="${O}/styles" Target="styles.xml"/></Relationships>`],
+ ['xl/styles.xml',`${H}<styleSheet xmlns="${M}"><fonts count="5"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="18"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><b/><sz val="11"/><name val="Calibri"/></font><font><sz val="11"/><color rgb="FF595959"/><name val="Calibri"/></font></fonts><fills count="3"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF141414"/><bgColor indexed="64"/></patternFill></fill></fills><borders count="2"><border><left/><right/><top/><bottom/><diagonal/></border><border><left/><right/><top/><bottom style="thin"><color rgb="FFD0D0D0"/></bottom><diagonal/></border></borders><cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs><cellXfs count="8">${xf(0,0,0,'vertical="top"')}${xf(1,0,0,'vertical="center"')}${xf(2,2,0,'vertical="center" wrapText="1"')}${xf(0,0,1,wr)}${xf(0,0,1,ce)}${xf(3,0,1,wr)}${xf(3,0,1,ce)}${xf(4,0,0,'vertical="top"')}</cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`],
+ ['xl/worksheets/sheet1.xml',sheet(W1,S,{on:1,mg})],['xl/worksheets/sheet2.xml',sheet(C.map(c=>c[1]),R,{fz:1,af:ref})]]);
+ return {blob,name:`Rekomandimet - ${who.replace(/[\\/:*?"<>|]+/g,' ').replace(/\s+/g,' ').trim()}${$('#xt').value?' - '+tName($('#xt').value):''}.xlsx`}}
+function saveXlsx(){const {blob,name}=xlsx(),a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),10000)}
 function bind(){
  $('#fl').addEventListener('input',e=>{if(e.target.id==='fm'){instOpts();ansOpts()}go()});
  $('#fl').addEventListener('submit',e=>e.preventDefault());
- $('#fl').addEventListener('reset',()=>setTimeout(()=>{instOpts();ansOpts();go()},0));
+ $('#fl').addEventListener('reset',()=>setTimeout(()=>{XM='';$('#xi').value=$('#xt').value='';instOpts();ansOpts();go()},0));
+ $('#xp').addEventListener('input',e=>{if(e.target.id==='xm'){const v=e.target.value;$('#fm').value=v;if($('#fm').value!==v)$('#fm').value='';XF=$('#fm').value;XM=v;$('#xi').value=$('#xt').value='';instOpts();ansOpts();go()}else extract()});
+ $('#xp').addEventListener('submit',e=>{e.preventDefault();saveXlsx()});
+ $('#rk-min').addEventListener('click',e=>{const b=e.target.closest('[data-go]');if(b)openSvc(b.dataset.go)});
  $('#oq').addEventListener('input',orderCards);
  $('#oexp').addEventListener('click',()=>document.querySelectorAll('#ords details.oc').forEach(d=>d.open=true));
  $('#ocol').addEventListener('click',()=>document.querySelectorAll('#ords details').forEach(d=>d.open=false));
